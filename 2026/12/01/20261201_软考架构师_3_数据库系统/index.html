@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xn--6qqv7i14ofosyrb.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="系统架构设计师数据库系统知识点梳理：三级模式、E-R 模型、关系代数、范式与模式分解、事务并发、NoSQL 与 SQL，附典型真题与解法。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="软考架构师 Day02 - 数据库系统知识">
+<meta property="og:url" content="https://你的用户名.github.io/2026/12/01/20261201_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_3_%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/index.html">
+<meta property="og:site_name" content="pointwind">
+<meta property="og:description" content="系统架构设计师数据库系统知识点梳理：三级模式、E-R 模型、关系代数、范式与模式分解、事务并发、NoSQL 与 SQL，附典型真题与解法。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/db-three-schema.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/db-er-model.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/db-normal-forms.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/db-locking.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/db-data-warehouse.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/db-cap.svg">
+<meta property="article:published_time" content="2026-12-01T13:10:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T13:10:00.000Z">
+<meta property="article:author" content="hbf">
+<meta property="article:tag" content="学习笔记">
+<meta property="article:tag" content="数据库">
+<meta property="article:tag" content="系统架构设计师">
+<meta property="article:tag" content="软考">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/db-three-schema.svg">
+
+
+<link rel="canonical" href="https://你的用户名.github.io/2026/12/01/20261201_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_3_%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://你的用户名.github.io/2026/12/01/20261201_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_3_%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/","path":"2026/12/01/20261201_软考架构师_3_数据库系统/","title":"软考架构师 Day02 - 数据库系统知识"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>软考架构师 Day02 - 数据库系统知识 | pointwind</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">pointwind</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、复盘、别再踩同一个坑</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-archives"><a href="/archives" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-categories"><a href="/categories" rel="section"><i class="fa fa-folder fa-fw"></i>分类</a></li><li class="menu-item menu-item-tags"><a href="/tags" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-about"><a href="/about" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88-Day02-%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86"><span class="nav-number">1.</span> <span class="nav-text">软考架构师 Day02 - 数据库系统知识</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%95%B0%E6%8D%AE%E5%BA%93%E5%9F%BA%E7%A1%80"><span class="nav-number">1.1.</span> <span class="nav-text">一、数据库基础</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%87%A0%E4%B8%AA%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="nav-number">1.1.1.</span> <span class="nav-text">1. 几个基本概念</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%B8%89%E7%BA%A7%E6%A8%A1%E5%BC%8F%E4%B8%8E%E4%B8%A4%E7%BA%A7%E6%98%A0%E5%83%8F"><span class="nav-number">1.1.2.</span> <span class="nav-text">2. 三级模式与两级映像</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1%E7%9A%84%E5%85%AD%E4%B8%AA%E9%98%B6%E6%AE%B5"><span class="nav-number">1.1.3.</span> <span class="nav-text">3. 数据库设计的六个阶段</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B%E4%B8%8E-E-R-%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.2.</span> <span class="nav-text">二、数据模型与 E-R 模型</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.2.1.</span> <span class="nav-text">1. 数据模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-E-R-%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.2.2.</span> <span class="nav-text">2. E-R 模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-E-R-%E6%A8%A1%E5%9E%8B%E8%BD%AC%E5%85%B3%E7%B3%BB%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.2.3.</span> <span class="nav-text">3. E-R 模型转关系模型</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%85%B3%E7%B3%BB%E4%BB%A3%E6%95%B0"><span class="nav-number">1.3.</span> <span class="nav-text">三、关系代数</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E9%9B%86%E5%90%88%E8%BF%90%E7%AE%97"><span class="nav-number">1.3.1.</span> <span class="nav-text">1. 集合运算</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%85%B3%E7%B3%BB%E8%BF%90%E7%AE%97"><span class="nav-number">1.3.2.</span> <span class="nav-text">2. 关系运算</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E7%9C%9F%E9%A2%98"><span class="nav-number">1.3.3.</span> <span class="nav-text">3. 真题</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%87%BD%E6%95%B0%E4%BE%9D%E8%B5%96%E4%B8%8E%E8%8C%83%E5%BC%8F"><span class="nav-number">1.4.</span> <span class="nav-text">四、函数依赖与范式</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%87%BD%E6%95%B0%E4%BE%9D%E8%B5%96"><span class="nav-number">1.4.1.</span> <span class="nav-text">1. 函数依赖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E9%94%AE%E4%B8%8E%E5%AE%8C%E6%95%B4%E6%80%A7%E7%BA%A6%E6%9D%9F"><span class="nav-number">1.4.2.</span> <span class="nav-text">2. 键与完整性约束</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E8%8C%83%E5%BC%8F"><span class="nav-number">1.4.3.</span> <span class="nav-text">3. 范式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E7%9C%9F%E9%A2%98"><span class="nav-number">1.4.4.</span> <span class="nav-text">4. 真题</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%A8%A1%E5%BC%8F%E5%88%86%E8%A7%A3"><span class="nav-number">1.5.</span> <span class="nav-text">五、模式分解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%BF%9D%E6%8C%81%E5%87%BD%E6%95%B0%E4%BE%9D%E8%B5%96"><span class="nav-number">1.5.1.</span> <span class="nav-text">1. 保持函数依赖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%97%A0%E6%8D%9F%E5%88%86%E8%A7%A3"><span class="nav-number">1.5.2.</span> <span class="nav-text">2. 无损分解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E7%9C%9F%E9%A2%98-1"><span class="nav-number">1.5.3.</span> <span class="nav-text">3. 真题</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%BA%8B%E5%8A%A1%E4%B8%8E%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6"><span class="nav-number">1.6.</span> <span class="nav-text">六、事务与并发控制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%BA%8B%E5%8A%A1%E7%9A%84-ACID-%E7%89%B9%E6%80%A7"><span class="nav-number">1.6.1.</span> <span class="nav-text">1. 事务的 ACID 特性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6%E7%9A%84%E4%B8%89%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="nav-number">1.6.2.</span> <span class="nav-text">2. 并发控制的三个问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%B0%81%E9%94%81%E5%8D%8F%E8%AE%AE"><span class="nav-number">1.6.3.</span> <span class="nav-text">3. 封锁协议</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E7%9C%9F%E9%A2%98-1"><span class="nav-number">1.6.4.</span> <span class="nav-text">4. 真题</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%95%B0%E6%8D%AE%E5%BA%93%E5%AE%89%E5%85%A8%E4%B8%8E%E5%A4%87%E4%BB%BD"><span class="nav-number">1.7.</span> <span class="nav-text">七、数据库安全与备份</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E5%88%86%E5%B8%83%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E6%95%B0%E6%8D%AE%E4%BB%93%E5%BA%93"><span class="nav-number">1.8.</span> <span class="nav-text">八、分布式数据库与数据仓库</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%88%86%E5%B8%83%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="nav-number">1.8.1.</span> <span class="nav-text">1. 分布式数据库</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%95%B0%E6%8D%AE%E4%BB%93%E5%BA%93"><span class="nav-number">1.8.2.</span> <span class="nav-text">2. 数据仓库</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E5%8F%8D%E8%A7%84%E8%8C%83%E5%8C%96%E6%8A%80%E6%9C%AF"><span class="nav-number">1.9.</span> <span class="nav-text">九、反规范化技术</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E3%80%81NoSQL-%E4%B8%8E-CAP"><span class="nav-number">1.10.</span> <span class="nav-text">十、NoSQL 与 CAP</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-NoSQL-%E7%9A%84%E5%9B%9B%E7%A7%8D%E7%B1%BB%E5%9E%8B"><span class="nav-number">1.10.1.</span> <span class="nav-text">1. NoSQL 的四种类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-NoSQL-%E5%9B%9B%E5%B1%82%E6%9E%B6%E6%9E%84"><span class="nav-number">1.10.2.</span> <span class="nav-text">2. NoSQL 四层架构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-CAP-%E4%B8%8E-BASE"><span class="nav-number">1.10.3.</span> <span class="nav-text">3. CAP 与 BASE</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%B8%80%E3%80%81SQL-%E8%AF%AD%E8%A8%80"><span class="nav-number">1.11.</span> <span class="nav-text">十一、SQL 语言</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%95%B0%E6%8D%AE%E5%AE%9A%E4%B9%89%EF%BC%88DDL%EF%BC%89"><span class="nav-number">1.11.1.</span> <span class="nav-text">1. 数据定义（DDL）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%95%B0%E6%8D%AE%E6%9F%A5%E8%AF%A2%EF%BC%88DQL%EF%BC%89"><span class="nav-number">1.11.2.</span> <span class="nav-text">2. 数据查询（DQL）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C%EF%BC%88DML%EF%BC%89"><span class="nav-number">1.11.3.</span> <span class="nav-text">3. 数据操作（DML）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E7%9C%9F%E9%A2%98-2"><span class="nav-number">1.11.4.</span> <span class="nav-text">4. 真题</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81%E5%B0%8F%E7%BB%93"><span class="nav-number">1.12.</span> <span class="nav-text">十二、小结</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">hbf</p>
+  <div class="site-description" itemprop="description">大数据 / AI / 读书 / 日记</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives">
+          <span class="site-state-item-count">4</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags">
+        <span class="site-state-item-count">14</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://你的用户名.github.io/2026/12/01/20261201_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_3_%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="hbf">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="pointwind">
+      <meta itemprop="description" content="大数据 / AI / 读书 / 日记">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="软考架构师 Day02 - 数据库系统知识 | pointwind">
+      <meta itemprop="description" content="系统架构设计师数据库系统知识点梳理：三级模式、E-R 模型、关系代数、范式与模式分解、事务并发、NoSQL 与 SQL，附典型真题与解法。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          软考架构师 Day02 - 数据库系统知识
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-01 21:10:00" itemprop="dateCreated datePublished" datetime="2026-12-01T21:10:00+08:00">2026-12-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%BD%AF%E8%80%83%E5%A4%87%E8%80%83/" itemprop="url" rel="index"><span itemprop="name">软考备考</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">系统架构设计师数据库系统知识点梳理：三级模式、E-R 模型、关系代数、范式与模式分解、事务并发、NoSQL 与 SQL，附典型真题与解法。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="软考架构师-Day02-数据库系统知识"><a href="#软考架构师-Day02-数据库系统知识" class="headerlink" title="软考架构师 Day02 - 数据库系统知识"></a>软考架构师 Day02 - 数据库系统知识</h1><blockquote>
+<p>学习日期：2026-12-01<br>专题：数据库系统<br>说明：本章节每年稳定考 3～5 分，案例题常出一道选做题。新版教材把数据设计和 NoSQL 部分做了调整，考点本身没有变化。</p>
+</blockquote>
+<p>软考备考的第二块是数据库系统。相比操作系统，这块的概念更多、计算更少，但范式判断和模式分解是实打实的得分点——几乎每次都考。同一套课件，仍然按结构化笔记整理。</p>
+<hr>
+<h2 id="一、数据库基础"><a href="#一、数据库基础" class="headerlink" title="一、数据库基础"></a>一、数据库基础</h2><h3 id="1-几个基本概念"><a href="#1-几个基本概念" class="headerlink" title="1. 几个基本概念"></a>1. 几个基本概念</h3><p><strong>数据库（DB）</strong>：长期存储在计算机内、有组织的、可共享的大量数据的集合。</p>
+<p><strong>数据库系统（DBS）</strong>：采用数据库技术，有组织地、动态地存储大量相关数据，方便多用户访问的计算机系统。由四部分组成：</p>
+<ul>
+<li><strong>数据库</strong>——统一管理、长期存储的相关数据集合</li>
+<li><strong>硬件</strong>——存储数据所需的外部设备</li>
+<li><strong>软件</strong>——操作系统、数据库管理系统（DBMS）及应用程序</li>
+<li><strong>人员</strong>——系统分析与设计人员、应用程序员、最终用户、数据库管理员（DBA）</li>
+</ul>
+<p><strong>数据库管理系统（DBMS）</strong>：负责共享数据的有效组织、管理和存取，功能包括数据定义、数据库操作、数据库运行管理、数据存储管理、数据库建立与维护。</p>
+<h3 id="2-三级模式与两级映像"><a href="#2-三级模式与两级映像" class="headerlink" title="2. 三级模式与两级映像"></a>2. 三级模式与两级映像</h3><p>这是数据库最核心的抽象结构，也是选择题的常客。</p>
+<ul>
+<li><strong>内模式（物理模式）</strong>：管理如何存储物理数据，对应具体的物理存储文件</li>
+<li><strong>模式（概念模式）</strong>：即通常使用的基本表，根据应用需求把物理数据划分成一张张表</li>
+<li><strong>外模式（用户模式）</strong>：对应数据库中的视图，对表做处理后提供给不同用户</li>
+</ul>
+<p>两级映像保证数据独立性：</p>
+<ul>
+<li><strong>外模式&#x2F;概念模式映像</strong>：表中的数据修改时，只需修改映射，不必改应用程序（逻辑独立性）</li>
+<li><strong>概念模式&#x2F;内模式映像</strong>：物理存储改变时，只需修改映射，不必改应用程序（物理独立性）</li>
+</ul>
+<p><img src="/images/db-three-schema.svg" alt="数据库三级模式与两级映像"></p>
+<h3 id="3-数据库设计的六个阶段"><a href="#3-数据库设计的六个阶段" class="headerlink" title="3. 数据库设计的六个阶段"></a>3. 数据库设计的六个阶段</h3><ol>
+<li><strong>需求分析</strong>：分析数据存储要求，产出数据流图、数据字典、需求说明书。明确用户的三类要求——信息要求、处理要求、完整性与安全性要求</li>
+<li><strong>概念结构设计</strong>：设计 E-R 图。步骤为选择局部应用、逐一设计分 E-R 图、E-R 图合并。合并时的三类冲突：<ul>
+<li><strong>属性冲突</strong>——同一属性存在于不同的分 E-R 图</li>
+<li><strong>命名冲突</strong>——相同含义属性命名不同，或同名属性含义不同</li>
+<li><strong>结构冲突</strong>——同一实体在不同分 E-R 图中属性不同，或同一对象在一处是实体、另一处是属性</li>
+</ul>
+</li>
+<li><strong>逻辑结构设计</strong>：把 E-R 图转换成关系模式，确定数据模型、完整性约束和用户视图</li>
+<li><strong>物理设计</strong>：确定数据分布、存储结构和访问方式</li>
+<li><strong>数据库实施</strong>：建立数据库、编制调试应用程序、组织数据入库、试运行</li>
+<li><strong>数据库运行与维护</strong>：持续评价、调整与修改</li>
+</ol>
+<hr>
+<h2 id="二、数据模型与-E-R-模型"><a href="#二、数据模型与-E-R-模型" class="headerlink" title="二、数据模型与 E-R 模型"></a>二、数据模型与 E-R 模型</h2><h3 id="1-数据模型"><a href="#1-数据模型" class="headerlink" title="1. 数据模型"></a>1. 数据模型</h3><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>关系模型</strong></td>
+<td>二维表形式，由实体-联系模型转换而来</td>
+</tr>
+<tr>
+<td><strong>概念模型</strong></td>
+<td>从用户角度建模，现实世界到信息世界的第一层抽象，即实体-联系模型</td>
+</tr>
+<tr>
+<td><strong>网状模型</strong></td>
+<td>一个事物与多个事物都有联系，形成网状</td>
+</tr>
+<tr>
+<td><strong>面向对象模型</strong></td>
+<td>以对象为单位，对象含属性和方法，支持类和继承</td>
+</tr>
+</tbody></table>
+<p><strong>数据模型三要素</strong>：数据结构（对象类型的集合）、数据操作（允许执行的操作集合）、数据的约束条件（完整性规则集合）。</p>
+<h3 id="2-E-R-模型"><a href="#2-E-R-模型" class="headerlink" title="2. E-R 模型"></a>2. E-R 模型</h3><p>世界由一组<strong>实体</strong>和实体间的<strong>联系</strong>构成。E-R 图中：</p>
+<ul>
+<li><strong>椭圆</strong>表示属性</li>
+<li><strong>长方形</strong>表示实体</li>
+<li><strong>菱形</strong>表示联系，两端标注联系类型（1:1、1:N、M:N）</li>
+</ul>
+<p>几个易混概念：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>实体</td>
+<td>客观存在并可相互区别的事物，可以是人、事、物或抽象概念</td>
+</tr>
+<tr>
+<td>弱实体</td>
+<td>依赖强实体存在而存在（如家长依赖学生）</td>
+</tr>
+<tr>
+<td>实体集</td>
+<td>相同类型、共享相同属性的实体集合</td>
+</tr>
+<tr>
+<td>属性</td>
+<td>实体具有的特性</td>
+</tr>
+<tr>
+<td>属性分类</td>
+<td>简单&#x2F;复合、单值&#x2F;多值、NULL、派生</td>
+</tr>
+<tr>
+<td>域</td>
+<td>属性的取值范围</td>
+</tr>
+<tr>
+<td>码（key）</td>
+<td>唯一标识实体的属性集</td>
+</tr>
+</tbody></table>
+<p>联系分为一对一（1:1）、一对多（1:N）、多对多（M:N）。两个以上实体型之间也存在 1:N 或 M:N 联系。</p>
+<p><img src="/images/db-er-model.svg" alt="E-R 图基本元素与联系类型"></p>
+<h3 id="3-E-R-模型转关系模型"><a href="#3-E-R-模型转关系模型" class="headerlink" title="3. E-R 模型转关系模型"></a>3. E-R 模型转关系模型</h3><p>每个实体对应一个关系模式；联系按类型处理：</p>
+<ul>
+<li><strong>1:1</strong>：联系可放到任意一端实体作为属性（要保证两端关联），也可单独成为关系模式</li>
+<li><strong>1:N</strong>：联系可单独成为关系模式，也可在 N 端加入 1 端实体的主键</li>
+<li><strong>M:N</strong>：联系必须单独成为关系模式，主键是 M 端和 N 端的联合主键</li>
+</ul>
+<hr>
+<h2 id="三、关系代数"><a href="#三、关系代数" class="headerlink" title="三、关系代数"></a>三、关系代数</h2><h3 id="1-集合运算"><a href="#1-集合运算" class="headerlink" title="1. 集合运算"></a>1. 集合运算</h3><table>
+<thead>
+<tr>
+<th>运算</th>
+<th>符号</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>并</td>
+<td>S1 ∪ S2</td>
+<td>两表所有记录合并，相同记录只显示一次</td>
+</tr>
+<tr>
+<td>交</td>
+<td>S1 ∩ S2</td>
+<td>两表相同的记录</td>
+</tr>
+<tr>
+<td>差</td>
+<td>S1 − S2</td>
+<td>S1 中有而 S2 中没有的记录</td>
+</tr>
+<tr>
+<td>笛卡尔积</td>
+<td>S1 × S2</td>
+<td>属性列为两表之和，记录数为两表记录数之积</td>
+</tr>
+</tbody></table>
+<h3 id="2-关系运算"><a href="#2-关系运算" class="headerlink" title="2. 关系运算"></a>2. 关系运算</h3><ul>
+<li><strong>投影</strong>：按条件选择关系模式中的某些<strong>列</strong>，列可用数字表示</li>
+<li><strong>选择</strong>：按条件选择关系模式中的某些<strong>行（记录）</strong></li>
+<li><strong>自然连接</strong>：显示所有属性列，但相同属性列只显示一次，只保留两表中同名同值的记录</li>
+</ul>
+<h3 id="3-真题"><a href="#3-真题" class="headerlink" title="3. 真题"></a>3. 真题</h3><blockquote>
+<p>给定关系 R(A,B,C,D) 和 S(A,C,E,F)，以下哪个与 <code>σ(R.B&gt;S.E)(R⋈S)</code> 等价？</p>
+<p>A. σ₂&gt;₇(R×S)　B. π₁,₂,₃,₄,₇,₈(σ₁&#x3D;₅∧₂&gt;₇∧₃&#x3D;₆(R×S))　C. σ₂&gt;’7’(R×S)　D. π₁,₂,₃,₄,₇,₈(σ₁&#x3D;₅∧₂&gt;’7’∧₃&#x3D;₆(R×S))</p>
+<p><strong>答案：B</strong>。自然连接等价于在笛卡尔积上按同名属性相等做选择，再投影出全部列（重复列只留一次）。</p>
+</blockquote>
+<blockquote>
+<p>在关系运算中，R 和 S 的交集可以用哪个表达式代替？</p>
+<p>A. R − (R − S)　B. S − (R − S)　C. R − (S − R)　D. (R − S) − R</p>
+<p><strong>答案：A</strong>。从 R 中减去”R 中不属于 S 的部分”，剩下的就是 R∩S。</p>
+</blockquote>
+<hr>
+<h2 id="四、函数依赖与范式"><a href="#四、函数依赖与范式" class="headerlink" title="四、函数依赖与范式"></a>四、函数依赖与范式</h2><h3 id="1-函数依赖"><a href="#1-函数依赖" class="headerlink" title="1. 函数依赖"></a>1. 函数依赖</h3><p>给定一个 X，能唯一确定一个 Y，就称 X 确定 Y，或 Y 依赖于 X，记作 X→Y。</p>
+<ul>
+<li><strong>部分函数依赖</strong>：A 可确定 C，(A,B) 也可确定 C，则 A→C 是部分依赖</li>
+<li><strong>传递函数依赖</strong>：A 确定 B、B 确定 C，且 A 与 B 不等价，则 A 可传递确定 C；若 A、B 等价则不存在传递</li>
+</ul>
+<p><strong>Armstrong 公理系统</strong>（关系模式 R&lt;U,F&gt;，U 为属性全集，F 为依赖集）：</p>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自反律</td>
+<td>若 Y⊆X⊆U，则 X→Y 被 F 逻辑蕴含</td>
+</tr>
+<tr>
+<td>增广律</td>
+<td>若 X→Y 被蕴含，且 Z⊆U，则 XZ→YZ 被蕴含</td>
+</tr>
+<tr>
+<td>传递律</td>
+<td>若 X→Y、Y→Z 被蕴含，则 X→Z 被蕴含</td>
+</tr>
+<tr>
+<td>合并规则</td>
+<td>若 X→Y、X→Z，则 X→YZ</td>
+</tr>
+<tr>
+<td>伪传递</td>
+<td>若 X→Y、WY→Z，则 XW→Z</td>
+</tr>
+<tr>
+<td>分解规则</td>
+<td>若 X→Y 且 Z⊆Y，则 X→Z</td>
+</tr>
+</tbody></table>
+<h3 id="2-键与完整性约束"><a href="#2-键与完整性约束" class="headerlink" title="2. 键与完整性约束"></a>2. 键与完整性约束</h3><ul>
+<li><strong>超键</strong>：能唯一标识表中记录的属性组合</li>
+<li><strong>候选键</strong>：超键去掉冗余属性后剩下的部分</li>
+<li><strong>主键</strong>：任选一个候选键</li>
+<li><strong>外键</strong>：其他表中的主键</li>
+<li><strong>主属性</strong>：候选键内的属性；其余为非主属性</li>
+</ul>
+<p>三类完整性约束：</p>
+<ul>
+<li><strong>实体完整性</strong>——主键不能为空、不能重复</li>
+<li><strong>参照完整性</strong>——外键必须是其他表中已存在的主键值，或为空</li>
+<li><strong>用户自定义完整性</strong>——自定义表达式，如年龄必须在 0～150 之间</li>
+</ul>
+<h3 id="3-范式"><a href="#3-范式" class="headerlink" title="3. 范式"></a>3. 范式</h3><p>范式是逐级递进的，每一级消除特定类型的依赖：</p>
+<table>
+<thead>
+<tr>
+<th>范式</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1NF</strong></td>
+<td>每个分量必须是不可再分的数据项</td>
+</tr>
+<tr>
+<td><strong>2NF</strong></td>
+<td>1NF 基础上，每个非主属性完全函数依赖于任一候选码（消除非主属性对码的部分依赖）</td>
+</tr>
+<tr>
+<td><strong>3NF</strong></td>
+<td>1NF 基础上，不存在非主属性对码的传递依赖</td>
+</tr>
+<tr>
+<td><strong>BCNF</strong></td>
+<td>3NF 基础上，消除主属性对码的部分依赖和传递依赖；每个依赖的决定因素都必须包含候选键</td>
+</tr>
+<tr>
+<td><strong>4NF</strong></td>
+<td>消除非平凡且非函数依赖的多值依赖</td>
+</tr>
+</tbody></table>
+<p><img src="/images/db-normal-forms.svg" alt="范式递进关系"></p>
+<p><strong>1NF → 2NF 的例子</strong>：学生(学号, 姓名, 系号, 系主任, 课程号, 成绩) 不满足 2NF，因为学号无法确定课程号和成绩（每个学生可选多门课）。拆成：</p>
+<ul>
+<li>学生(学号, 姓名, 系名, 系主任)</li>
+<li>选课(学号, 课程号, 成绩)</li>
+</ul>
+<p><strong>2NF → 3NF 的例子</strong>：上面的学生表仍不满足 3NF，因为学号→系名→系主任存在传递依赖。再拆成：</p>
+<ul>
+<li>学生(学号, 姓名, 系名)</li>
+<li>系(系名, 系主任)</li>
+<li>选课(学号, 课程号, 成绩)</li>
+</ul>
+<p><strong>BCNF 的判断</strong>：看每一种依赖的左边决定因素是否都包含候选键。例如关系模式 STJ(S,T,J)，依赖集 {SJ→T, T→J}，候选键为 (S,T) 或 (S,J)。此时 T→J 的决定因素 T 不包含任一候选键，故不是 BCNF。把依赖改成 TS→J 即可满足。</p>
+<p><strong>4NF 与多值依赖</strong>：若 Z &#x3D; U − X − Y，给定一对 (x,z) 值，Y 的一组值仅决定于 x 而与 z 无关，则称 Y 多值依赖于 X，记为 X→→Y。多值依赖具有对称性、传递性；函数依赖是多值依赖的特例。</p>
+<p>典型例子：TELEPHONE(CUSTOMERID, PHONE, CELL)。PHONE 和 CELL 相互独立且都可能多值，违反 4NF。改为 NEW_PHONE(CUSTOMERID, NUMBER, TYPE) 即可。4NF 应用范围较小，实际工程中一般不强制要求。</p>
+<p><strong>只考虑函数依赖时最高范式是 BCNF；考虑多值依赖时最高是 4NF。</strong></p>
+<h3 id="4-真题"><a href="#4-真题" class="headerlink" title="4. 真题"></a>4. 真题</h3><blockquote>
+<p>给定 R(U,F)，U&#x3D;{A,B,C,D}，F&#x3D;{AB→C, CD→B}。关系 R 有几个候选关键字、几个主属性？</p>
+<p>A. 只有 1 个候选关键字 ACB　B. 只有 1 个候选关键字 BCD　C. 有 2 个候选关键字 ACD 和 ABD　D. 有 2 个候选关键字 ACB 和 BCD</p>
+<p>A. 0 个非主属性和 4 个主属性　B. 1 个非主属性和 3 个主属性　C. 2 个非主属性和 2 个主属性　D. 3 个非主属性和 1 个主属性</p>
+<p><strong>答案：C、A</strong>。</p>
+<p><strong>候选键求法</strong>：找出从未在依赖右部出现过的属性，它们必是候选键的一部分。这里 A、D 从未出现在右边。以 A、D 为基础扩展：AD 加上 B 可通过 AB→C 得到 C，加上 C 可通过 CD→B 得到 B，因此 ACD 和 ABD 都是候选键。四个属性都在候选键中，故主属性 4 个、非主属性 0 个。</p>
+</blockquote>
+<blockquote>
+<p>设有关系模式 R(E,N,M,L,Q)，函数依赖集 F&#x3D;{E→N, E→M, M→J}，则 R 达到了哪一级范式？</p>
+<p>A. 1NF　B. 2NF　C. 3NF　D. BCNF</p>
+<p><strong>答案：A（1NF，需分解）</strong>。存在非主属性对码的传递依赖，且存在冗余、修改异常、插入和删除异常。</p>
+</blockquote>
+<hr>
+<h2 id="五、模式分解"><a href="#五、模式分解" class="headerlink" title="五、模式分解"></a>五、模式分解</h2><p>范式之间的转换通过<strong>拆分属性</strong>实现，即模式分解——把具有部分依赖和传递依赖的属性分离出来。</p>
+<h3 id="1-保持函数依赖"><a href="#1-保持函数依赖" class="headerlink" title="1. 保持函数依赖"></a>1. 保持函数依赖</h3><p>分解后的多个关系模式保持原来的依赖集不变，且要消除冗余依赖（如传递依赖）。</p>
+<p><strong>判断方法</strong>：</p>
+<ol>
+<li>若 F 中每个函数依赖的左右两边属性都同时出现在某一个分解后的模式中，则是保持依赖的（充分条件）</li>
+<li>上述判断失败时，用属性集闭包算法进一步判断：对每个 X→Y，令 result &#x3D; X，反复对分解后的每个 Rᵢ 计算 <code>t = (result ∩ Rᵢ)⁺ ∩ Rᵢ</code> 并并入 result，直到 result 不再变化。若最终包含 Y，则保持依赖</li>
+</ol>
+<p>例：R(A,B,C)，F&#x3D;{A→B, B→C, A→C}，分解为 R1(A,B)、R2(B,C)。R1 保持 A→B，R2 保持 B→C；A→C 是可由前两个依赖传递推出的冗余依赖，不必单独保持。</p>
+<h3 id="2-无损分解"><a href="#2-无损分解" class="headerlink" title="2. 无损分解"></a>2. 无损分解</h3><p>分解后的关系模式能还原出原关系模式，就是无损分解。</p>
+<p><strong>两个关系模式时的判定定理</strong>：R 分解为 ρ&#x3D;{R1, R2}，F 为依赖集，则 ρ 具有无损连接性的充要条件是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">R1 ∩ R2 → (R1 − R2)   或   R1 ∩ R2 → (R2 − R1)</span><br></pre></td></tr></table></figure>
+
+<p><strong>三个及以上关系模式</strong>用表格法：构造初始表，按函数依赖逐行把符号改为 a（表示该属性能确定），若某行全部变为 a，则为无损连接分解。</p>
+<p>例：成绩(学号, 姓名, 课程号, 课程名, 分数)，依赖为学号→姓名、课程号→课程名、(学号,课程号)→分数。按依赖处理后若第一行全为 a，则该分解是无损联接分解。</p>
+<h3 id="3-真题-1"><a href="#3-真题-1" class="headerlink" title="3. 真题"></a>3. 真题</h3><blockquote>
+<p>给定 R(U,F)，U&#x3D;{A,B,C,D,E}，F&#x3D;{A→BC, B→D, D→E}。将 R 分解为 ρ&#x3D;{R1(U1,F1), R2(U2,F2)}，其中 U1&#x3D;{A,B,C}、U2&#x3D;{B,D,E}，则分解 ρ 的性质是？</p>
+<p>A. 无损连接并保持函数依赖　B. 无损连接但不保持函数依赖　C. 有损连接并保持函数依赖　D. 有损连接但不保持函数依赖</p>
+<p><strong>答案：A、D</strong>（第一空考依赖传递，第二空考分解性质）。</p>
+</blockquote>
+<hr>
+<h2 id="六、事务与并发控制"><a href="#六、事务与并发控制" class="headerlink" title="六、事务与并发控制"></a>六、事务与并发控制</h2><h3 id="1-事务的-ACID-特性"><a href="#1-事务的-ACID-特性" class="headerlink" title="1. 事务的 ACID 特性"></a>1. 事务的 ACID 特性</h3><p>事务是由一系列操作组成的逻辑单位，要么全做，要么全不做。</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>原子性（Atomicity）</strong></td>
+<td>要么全做，要么全不做</td>
+</tr>
+<tr>
+<td><strong>一致性（Consistency）</strong></td>
+<td>事务发生后数据一致，如转账不会 A 扣钱而 B 未收到</td>
+</tr>
+<tr>
+<td><strong>隔离性（Isolation）</strong></td>
+<td>事务更新直到提交前对其他事务不可见，事务间互不干涉</td>
+</tr>
+<tr>
+<td><strong>持久性（Durability）</strong></td>
+<td>事务操作结果持久保存</td>
+</tr>
+</tbody></table>
+<h3 id="2-并发控制的三个问题"><a href="#2-并发控制的三个问题" class="headerlink" title="2. 并发控制的三个问题"></a>2. 并发控制的三个问题</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>丢失更新</strong></td>
+<td>事务 1 修改 A 并写回，事务 2 也修改 A 并写回，事务 2 覆盖了事务 1 的更新</td>
+</tr>
+<tr>
+<td><strong>不可重复读</strong></td>
+<td>事务 2 读 A 后，事务 1 修改 A 并写回；事务 2 再读 A，两次结果不同</td>
+</tr>
+<tr>
+<td><strong>读脏数据</strong></td>
+<td>事务 1 修改 A，事务 2 读 A；事务 1 回滚，A 恢复原值——事务 2 读到的是无效数据</td>
+</tr>
+</tbody></table>
+<h3 id="3-封锁协议"><a href="#3-封锁协议" class="headerlink" title="3. 封锁协议"></a>3. 封锁协议</h3><p>两种锁：</p>
+<ul>
+<li><strong>X 锁（排他锁&#x2F;写锁）</strong>：事务 T 对 A 加 X 锁后，只允许 T 读写 A，其他事务不能再对 A 加任何锁，直到 T 释放</li>
+<li><strong>S 锁（共享锁&#x2F;读锁）</strong>：事务 T 对 A 加 S 锁后，只允许 T 读 A 不能改，其他事务只能再加 S 锁，直到 T 释放</li>
+</ul>
+<p>三级封锁协议：</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>规则</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>一级</strong></td>
+<td>修改数据前必须加 X 锁，事务结束才释放</td>
+<td>丢失更新</td>
+</tr>
+<tr>
+<td><strong>二级</strong></td>
+<td>一级基础上，读数据前加 S 锁，<strong>读完即释放</strong></td>
+<td>丢失更新、读脏数据</td>
+</tr>
+<tr>
+<td><strong>三级</strong></td>
+<td>一级基础上，读数据前加 S 锁，<strong>事务结束才释放</strong></td>
+<td>丢失更新、读脏数据、不可重复读</td>
+</tr>
+</tbody></table>
+<p><img src="/images/db-locking.svg" alt="三级封锁协议"></p>
+<h3 id="4-真题-1"><a href="#4-真题-1" class="headerlink" title="4. 真题"></a>4. 真题</h3><blockquote>
+<p>“当多个事务并发执行时，任一事务的更新操作直到其成功提交的整个过程对其他事务都是不可见的”，这一性质称为事务的？</p>
+<p>A. 原子性　B. 一致性　C. 隔离性　D. 持久性</p>
+<p><strong>答案：C</strong></p>
+</blockquote>
+<blockquote>
+<p>若事务 T1 对 D1 加了共享锁，T2、T3 分别对 D2、D3 加了排他锁，则 T1 对 D2、D3 的加锁情况，以及 T2 对 D1、D3 的加锁情况？</p>
+<p><strong>答案：D、C</strong>。排他锁与任何锁都不兼容，共享锁之间兼容。T1 对 D2、D3 加任何锁都失败；T2 对 D1 加共享锁成功（D1 只有 S 锁），对 D3 加排他锁失败（D3 已有 X 锁）。</p>
+</blockquote>
+<hr>
+<h2 id="七、数据库安全与备份"><a href="#七、数据库安全与备份" class="headerlink" title="七、数据库安全与备份"></a>七、数据库安全与备份</h2><p><strong>安全</strong>：用户的访问权限分为数据对象（数据范围）和动作（操作类型）两个维度；审计把用户对数据库的所有操作自动记录下来。</p>
+<p><strong>备份方式</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>说明</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>冷备份（静止转储）</strong></td>
+<td>转储期间不允许任何存取和修改</td>
+<td>快速、易归档（直接物理复制）</td>
+<td>只能恢复到某一时间点，不能按表&#x2F;用户恢复，转储期间不能做其他工作</td>
+</tr>
+<tr>
+<td><strong>热备份（动态转储）</strong></td>
+<td>转储期间允许并发存取和修改</td>
+<td>可在表空间或文件级备份，库仍可用，秒级恢复</td>
+<td>不能出错，否则后果严重；不成功则结果几乎全部无效</td>
+</tr>
+<tr>
+<td><strong>完全备份</strong></td>
+<td>备份所有数据</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>增量备份</strong></td>
+<td>仅备份上次完全备份之后变化的数据</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>差异备份</strong></td>
+<td>备份上次备份之后变化的数据</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>日志恢复</strong>：DBMS 在事务处理过程中，把事务开始、结束以及对数据库的插入、删除、修改操作写入日志。发生故障时，恢复子系统利用日志撤销事务对数据库的改变，回退到初始状态。</p>
+<blockquote>
+<p>若系统中有正在运行的事务，若要转储全部数据库，应采用哪种方式？</p>
+<p>A. 动态全局转储　B. 静态全局转储　C. 静态增量转储　D. 动态增量转储</p>
+<p><strong>答案：A（动态全局转储）</strong>——有事务在跑就不能用静态方式。</p>
+</blockquote>
+<hr>
+<h2 id="八、分布式数据库与数据仓库"><a href="#八、分布式数据库与数据仓库" class="headerlink" title="八、分布式数据库与数据仓库"></a>八、分布式数据库与数据仓库</h2><h3 id="1-分布式数据库"><a href="#1-分布式数据库" class="headerlink" title="1. 分布式数据库"></a>1. 分布式数据库</h3><p>全局 DBMS 将多个局部数据库联网管理，使数据在物理上分散、逻辑上集中。</p>
+<p><strong>分片方式</strong>：</p>
+<ul>
+<li><strong>水平分片</strong>——把表中水平的记录分别存放在不同地方</li>
+<li><strong>垂直分片</strong>——把表中垂直的列值分别存放在不同地方</li>
+</ul>
+<p><strong>四种透明性</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>透明性</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分片透明性</td>
+<td>用户&#x2F;应用不需要知道表是如何分块存储的</td>
+</tr>
+<tr>
+<td>位置透明性</td>
+<td>应用不关心数据存储的物理位置</td>
+</tr>
+<tr>
+<td>逻辑透明性</td>
+<td>用户&#x2F;应用无需知道局部使用哪种数据模型</td>
+</tr>
+<tr>
+<td>复制透明性</td>
+<td>用户&#x2F;应用不关心复制的数据从何而来</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>分布式数据库增加了几个模式级别，其中哪个定义数据的整体逻辑结构，使数据使用方便如同没有分布一样？</p>
+<p>A. 分片模式　B. 全局外模式　C. 分布模式　D. 全局概念模式</p>
+<p><strong>答案：D</strong></p>
+</blockquote>
+<h3 id="2-数据仓库"><a href="#2-数据仓库" class="headerlink" title="2. 数据仓库"></a>2. 数据仓库</h3><p>数据仓库是<strong>面向主题的、集成的、非易失的、随时间变化的</strong>数据集合，用于支持管理决策。四层结构：</p>
+<ol>
+<li><strong>数据源</strong>——整个系统的数据源泉</li>
+<li><strong>数据的存储与管理</strong>——整个数据仓库系统的核心</li>
+<li><strong>OLAP 服务器</strong>——按多维模型组织数据，支持多角度、多层次分析</li>
+<li><strong>前端工具</strong>——报表、查询、数据分析、数据挖掘工具，以及数据集市应用开发工具</li>
+</ol>
+<p><img src="/images/db-data-warehouse.svg" alt="数据仓库四层结构"></p>
+<p><strong>BI 系统的四个阶段</strong>：</p>
+<ul>
+<li><strong>数据预处理</strong>——整合原始数据，经过抽取（Extraction）、转换（Transformation）、加载（Load）三个过程，即 <strong>ETL</strong></li>
+<li><strong>建立数据仓库</strong>——处理海量数据的基础</li>
+<li><strong>数据分析</strong>——体现系统智能的关键，采用 <strong>OLAP</strong> 和数据挖掘两大技术。OLAP 提供切片、切块、下钻、上卷、旋转等多维分析；数据挖掘通过关联分析、聚类和分类建立模型，预测趋势</li>
+<li><strong>数据展现</strong>——保障分析结果的可视化</li>
+</ul>
+<hr>
+<h2 id="九、反规范化技术"><a href="#九、反规范化技术" class="headerlink" title="九、反规范化技术"></a>九、反规范化技术</h2><p>规范化设计后，为提升查询性能，可以有意识地牺牲部分规范化。</p>
+<p><strong>收益</strong>：降低连接操作需求、减少外码和索引数量、减少表的数量、提高查询效率。</p>
+<p><strong>代价</strong>：数据重复存储浪费磁盘空间、可能出现完整性问题、为一致性增加维护复杂性、降低修改速度。</p>
+<p><strong>五种具体方法</strong>：</p>
+<ol>
+<li><strong>增加冗余列</strong>——多表保留相同列，减少查询时的连接</li>
+<li><strong>增加派生列</strong>——增加可由本表或其他表数据计算生成的列，避免计算或使用集合函数</li>
+<li><strong>重新组表</strong>——把常被连接查询的两个表重新组成一个表</li>
+<li><strong>水平分割表</strong>——按一列或多列的值把数据放到多个独立表，适合数据规模大、数据相对独立或需多介质存放的场景</li>
+<li><strong>垂直分割表</strong>——主键与部分列放一个表，主键与其他列放另一个表，减少查询时 I&#x2F;O 次数</li>
+</ol>
+<blockquote>
+<p>反规范化是指在哪个阶段有意引入冗余，以提高数据库的读性能？</p>
+<p>A. 需求分析　B. 概念结构设计　C. 逻辑结构设计　D. 物理结构设计</p>
+<p><strong>答案：C</strong></p>
+</blockquote>
+<hr>
+<h2 id="十、NoSQL-与-CAP"><a href="#十、NoSQL-与-CAP" class="headerlink" title="十、NoSQL 与 CAP"></a>十、NoSQL 与 CAP</h2><h3 id="1-NoSQL-的四种类型"><a href="#1-NoSQL-的四种类型" class="headerlink" title="1. NoSQL 的四种类型"></a>1. NoSQL 的四种类型</h3><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>特点</th>
+<th>代表</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>列式存储</strong></td>
+<td>按列组织存储，每个表由一组页链组成，每条页链对应一个存储列</td>
+<td>BigTable、HBase</td>
+</tr>
+<tr>
+<td><strong>键值存储</strong></td>
+<td>通过 Hash 算法得出 Hashcode 定位数组位置，再插入链表</td>
+<td>Redis、DynamoDB</td>
+</tr>
+<tr>
+<td><strong>文档型</strong></td>
+<td>版本化文档，半结构化数据以特定格式（如 JSON）存储</td>
+<td>MongoDB、CouchDB</td>
+</tr>
+<tr>
+<td><strong>图数据库</strong></td>
+<td>使用灵活的图形模型，可扩展到多台服务器</td>
+<td>Neo4j、OrientDB</td>
+</tr>
+</tbody></table>
+<p><strong>共同特征</strong>：易扩展（无关系型特性）、大数据量下高性能、灵活的数据模型（无需预先建字段）、高可用。</p>
+<h3 id="2-NoSQL-四层架构"><a href="#2-NoSQL-四层架构" class="headerlink" title="2. NoSQL 四层架构"></a>2. NoSQL 四层架构</h3><p>由下至上为：</p>
+<ol>
+<li><strong>数据持久层</strong>——定义存储形式：基于内存、基于硬盘、内存和硬盘接口、定制可插拔</li>
+<li><strong>数据分布层</strong>——定义数据分布机制：CAP 支持（水平扩展）、多数据中心支持、动态部署支持</li>
+<li><strong>数据逻辑模型层</strong>——表述数据的逻辑表现形式</li>
+<li><strong>接口层</strong>——为上层应用提供数据调用接口</li>
+</ol>
+<p><strong>适用场景</strong>：数据模型简单、需要灵活性更强的 IT 系统、对数据库性能要求高、不需要高度数据一致性、给定 key 容易映射复杂值。</p>
+<h3 id="3-CAP-与-BASE"><a href="#3-CAP-与-BASE" class="headerlink" title="3. CAP 与 BASE"></a>3. CAP 与 BASE</h3><p><strong>CAP 理论</strong>：分布式系统的一致性（Consistency）、可用性（Availability）、分区容忍性（Partition tolerance）三者最多只能取其二。</p>
+<ul>
+<li><strong>一致性</strong>——所有结点在同一时刻有相同的数据</li>
+<li><strong>可用性</strong>——任何请求不管成功或失败都有响应</li>
+<li><strong>分区容忍性</strong>——网络故障产生分区时系统仍能继续工作</li>
+</ul>
+<p><strong>BASE</strong> 是 ACID 的变种，弱一致性理论，只要求最终一致性：</p>
+<ul>
+<li><strong>Basic Availability</strong>——基本可用</li>
+<li><strong>Soft State</strong>——软状态</li>
+<li><strong>Eventual Consistency</strong>——最终一致性</li>
+</ul>
+<p>选择策略：选 <strong>CP</strong> 则参考 ACID；选 <strong>AP</strong> 则参考 BASE；选 <strong>CA</strong> 时，网络发生分区将无法完整操作。</p>
+<p><img src="/images/db-cap.svg" alt="CAP 理论与 BASE"></p>
+<hr>
+<h2 id="十一、SQL-语言"><a href="#十一、SQL-语言" class="headerlink" title="十一、SQL 语言"></a>十一、SQL 语言</h2><h3 id="1-数据定义（DDL）"><a href="#1-数据定义（DDL）" class="headerlink" title="1. 数据定义（DDL）"></a>1. 数据定义（DDL）</h3><p>语法关键字不区分大小写：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE TABLE</span> S (</span><br><span class="line">  Sno <span class="type">CHAR</span>(<span class="number">5</span>) <span class="keyword">NOT NULL</span> <span class="keyword">UNIQUE</span>,</span><br><span class="line">  Sname <span class="type">CHAR</span>(<span class="number">30</span>) <span class="keyword">UNIQUE</span>,</span><br><span class="line">  Status <span class="type">CHAR</span>(<span class="number">8</span>),</span><br><span class="line">  City <span class="type">CHAR</span>(<span class="number">20</span>),</span><br><span class="line">  <span class="keyword">PRIMARY KEY</span>(Sno)</span><br><span class="line">);</span><br><span class="line"><span class="keyword">ALTER TABLE</span> S <span class="keyword">ADD</span> Zap <span class="type">CHAR</span>(<span class="number">6</span>);</span><br><span class="line"><span class="keyword">DROP</span> <span class="keyword">TABLE</span> Student;</span><br><span class="line"><span class="keyword">CREATE</span> <span class="keyword">UNIQUE</span> INDEX S_SNO <span class="keyword">ON</span> S(Sno);</span><br><span class="line"><span class="keyword">CREATE</span> <span class="keyword">VIEW</span> CS_STUDENT ...;</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-数据查询（DQL）"><a href="#2-数据查询（DQL）" class="headerlink" title="2. 数据查询（DQL）"></a>2. 数据查询（DQL）</h3><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> [<span class="keyword">ALL</span><span class="operator">|</span><span class="keyword">DISTINCT</span>] <span class="operator">&lt;</span>目标列表达式<span class="operator">&gt;</span> [, ...]</span><br><span class="line"><span class="keyword">FROM</span> <span class="operator">&lt;</span>表名或视图名<span class="operator">&gt;</span> [, ...]</span><br><span class="line">[<span class="keyword">WHERE</span> <span class="operator">&lt;</span>条件表达式<span class="operator">&gt;</span>]</span><br><span class="line">[<span class="keyword">GROUP</span> <span class="keyword">BY</span> <span class="operator">&lt;</span>列名<span class="operator">&gt;</span> [<span class="keyword">HAVING</span> <span class="operator">&lt;</span>条件表达式<span class="operator">&gt;</span>]]</span><br><span class="line">[<span class="keyword">ORDER</span> <span class="keyword">BY</span> <span class="operator">&lt;</span>列名<span class="operator">&gt;</span> [<span class="keyword">ASC</span><span class="operator">|</span><span class="keyword">DESC</span>] ...];</span><br></pre></td></tr></table></figure>
+
+<p>要点：</p>
+<ul>
+<li><code>DISTINCT</code> 过滤重复行，只保留一条</li>
+<li><code>GROUP BY</code> 分组，<code>HAVING</code> 为分组附加条件。分组时注意 SELECT 后的列名要适配分组</li>
+<li><code>LIKE</code> 字符串匹配：<code>%</code> 匹配多个字符，<code>_</code> 匹配任意一个字符</li>
+<li><code>ORDER BY</code> 默认升序，降序加 <code>DESC</code></li>
+<li>聚合函数：<code>MIN</code>、<code>AVG</code>、<code>MAX</code>、<code>SUM</code>、<code>COUNT</code></li>
+<li><code>UNION</code> 取两个查询结果的或；<code>INTERSECT</code> 取与</li>
+</ul>
+<h3 id="3-数据操作（DML）"><a href="#3-数据操作（DML）" class="headerlink" title="3. 数据操作（DML）"></a>3. 数据操作（DML）</h3><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">INSERT INTO</span> t1 <span class="keyword">VALUES</span> (<span class="string">&#x27;a&#x27;</span>, <span class="number">66</span>);</span><br><span class="line"><span class="keyword">DELETE</span> <span class="keyword">FROM</span> t1 <span class="keyword">WHERE</span> sno <span class="operator">=</span> <span class="number">4</span>;</span><br><span class="line"><span class="keyword">UPDATE</span> t1 <span class="keyword">SET</span> sname <span class="operator">=</span> <span class="string">&#x27;aa&#x27;</span> <span class="keyword">WHERE</span> sno <span class="operator">=</span> <span class="number">3</span>;</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-真题-2"><a href="#4-真题-2" class="headerlink" title="4. 真题"></a>4. 真题</h3><blockquote>
+<p>零件关系 P(零件号, 零件名称, 供应商, 供应商所在地, 库存量)，函数依赖集 F&#x3D;{零件号→零件名称, (零件号,供应商)→库存量, 供应商→供应商所在地}。P 属于哪一级范式？查询各种零件的平均库存量、最多与最少库存量差值的 SQL 语句？</p>
+<p><strong>答案：1NF；<code>AVG(库存量) AS 平均库存量, MAX(库存量)−MIN(库存量) AS 差值</code>；<code>GROUP BY 零件号</code></strong></p>
+<p>解析：主键为 (零件号, 供应商)。零件名称只依赖零件号、供应商所在地只依赖供应商，都是对码的部分依赖，所以只到 1NF。查询按零件号分组才能汇总出每种零件的统计值。</p>
+</blockquote>
+<blockquote>
+<p>若有关系 R(A,B,C,D,E) 和 S(B,C,F,G)，自然连接后的属性列有几个？与 <code>π₁,₃,₆,₇(σ₃=₆(R⋈S))</code> 等价的 SQL？</p>
+<p><strong>答案：7 列；SELECT R.A, R.C, S.B, S.F FROM R, S WHERE R.B&#x3D;S.B AND R.C&#x3D;S.C AND R.C&lt;S.F</strong></p>
+<p>解析：自然连接取两表全部属性列，相同列只显示一次，共 7 列。把七列从 1 编号，投影下标 1,3,6,7 对应 R.A、R.C、S.B、S.F。</p>
+</blockquote>
+<hr>
+<h2 id="十二、小结"><a href="#十二、小结" class="headerlink" title="十二、小结"></a>十二、小结</h2><p>数据库这块知识点虽然杂，但考点高度集中：</p>
+<ol>
+<li><strong>三级模式两级映像</strong>和<strong>E-R 转关系模式</strong>是选择题固定内容，记住映射方向和 M:N 必须单独建表</li>
+<li><strong>范式判断</strong>是最高频考点——先找候选键，再判断部分依赖、传递依赖，逐级往上推</li>
+<li><strong>模式分解</strong>要同时掌握”保持函数依赖”和”无损连接”两个独立维度，两者互不等价</li>
+<li><strong>封锁协议三级</strong>的区别只在 S 锁释放时机：读完释放（二级）还是事务结束释放（三级）</li>
+<li><strong>CAP</strong> 和<strong>反规范化</strong>属于记忆型考点，理解了原理基本不会丢分</li>
+</ol>
+<p>案例题常把数据库设计和范式判断放在一起考，需要能根据业务需求画出 E-R 图、转关系模式、再指出范式级别和分解方案——这部分在案例专题里再单独练。</p>
+<hr>
+<blockquote>
+<p>下一天：继续软考基础精讲，或回到 Flink Day02。</p>
+</blockquote>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E8%BD%AF%E8%80%83/" rel="tag"># 软考</a>
+              <a href="/tags/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E5%B8%88/" rel="tag"># 系统架构设计师</a>
+              <a href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" rel="tag"># 学习笔记</a>
+              <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" rel="tag"># 数据库</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/26/20261126_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_2_%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/" rel="prev" title="软考架构师 Day01 - 操作系统知识">
+                  <i class="fa fa-angle-left"></i> 软考架构师 Day01 - 操作系统知识
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">hbf</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

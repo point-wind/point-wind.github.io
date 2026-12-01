@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360">
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="600" fill="#1a1a1a">E-R 图基本元素与联系类型</text>
+
+  <text x="55" y="68" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0C447C">图形符号</text>
+  <rect x="45" y="82" width="96" height="40" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.4"/>
+  <text x="93" y="107" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#0C447C">长方形</text>
+  <text x="155" y="107" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#444441">实体</text>
+
+  <ellipse cx="245" cy="102" rx="48" ry="20" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.4"/>
+  <text x="245" y="107" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#085041">椭圆</text>
+  <text x="305" y="107" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#444441">属性</text>
+
+  <path d="M380 84 L424 84 L424 120 L380 120 Z" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.4" transform="rotate(45 402 102)"/>
+  <text x="402" y="107" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#633806">菱形</text>
+  <text x="460" y="107" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#444441">联系</text>
+
+  <line x1="40" y1="146" x2="720" y2="146" stroke="#D3D1C7" stroke-width="1"/>
+
+  <text x="55" y="178" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0C447C">三种联系类型</text>
+
+  <text x="95" y="215" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#444441">1:1</text>
+  <rect x="130" y="198" width="60" height="30" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.3"/>
+  <text x="160" y="218" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#0C447C">班级</text>
+  <path d="M192 213 L228 213" fill="none" stroke="#5F5E5A" stroke-width="1.3"/>
+  <path d="M231 198 L258 198 L258 228 L231 228 Z" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.3" transform="rotate(45 244 213)"/>
+  <path d="M260 213 L296 213" fill="none" stroke="#5F5E5A" stroke-width="1.3"/>
+  <rect x="298" y="198" width="60" height="30" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.3"/>
+  <text x="328" y="218" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#0C447C">班长</text>
+
+  <text x="390" y="215" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#444441">1:N</text>
+  <rect x="425" y="198" width="60" height="30" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.3"/>
+  <text x="455" y="218" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#0C447C">学院</text>
+  <path d="M487 213 L523 213" fill="none" stroke="#5F5E5A" stroke-width="1.3"/>
+  <path d="M526 198 L553 198 L553 228 L526 228 Z" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.3" transform="rotate(45 539 213)"/>
+  <path d="M555 213 L591 213" fill="none" stroke="#5F5E5A" stroke-width="1.3"/>
+  <rect x="593" y="198" width="60" height="30" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.3"/>
+  <text x="623" y="218" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#0C447C">教师</text>
+
+  <text x="95" y="278" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#444441">M:N</text>
+  <rect x="130" y="261" width="60" height="30" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.3"/>
+  <text x="160" y="281" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#0C447C">学生</text>
+  <path d="M192 276 L228 276" fill="none" stroke="#5F5E5A" stroke-width="1.3"/>
+  <path d="M231 261 L258 261 L258 291 L231 291 Z" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.3" transform="rotate(45 244 276)"/>
+  <path d="M260 276 L296 276" fill="none" stroke="#5F5E5A" stroke-width="1.3"/>
+  <rect x="298" y="261" width="60" height="30" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.3"/>
+  <text x="328" y="281" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#0C447C">课程</text>
+
+  <text x="420" y="278" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#444441">弱实体依赖</text>
+  <rect x="500" y="261" width="60" height="30" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.3"/>
+  <text x="530" y="281" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#0C447C">学生</text>
+  <path d="M562 276 L610 276" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="612" y="261" width="60" height="30" rx="4" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="642" y="281" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#791F1F">家长</text>
+  <text x="642" y="307" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">弱实体</text>
+
+  <text x="380" y="340" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#5F5E5A">M:N 联系必须单独转换为一个关系模式，主键为两端联合主键</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="760" height="440" fill="#ffffff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="600" fill="#1a1a1a">范式递进关系</text>
+
+  <rect x="40" y="70" width="680" height="62" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.4"/>
+  <text x="68" y="94" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#0C447C">1NF</text>
+  <text x="68" y="116" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#185FA5">每个分量不可再分</text>
+  <text x="240" y="108" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#444441">↓ 消除非主属性对码的部分依赖</text>
+
+  <rect x="40" y="146" width="680" height="62" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.4"/>
+  <text x="68" y="170" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#085041">2NF</text>
+  <text x="68" y="192" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#0F6E56">非主属性完全依赖于码</text>
+  <text x="240" y="184" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#444441">↓ 消除非主属性对码的传递依赖</text>
+
+  <rect x="40" y="222" width="680" height="62" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.4"/>
+  <text x="68" y="246" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#26215C">3NF</text>
+  <text x="68" y="268" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#534AB7">无非主属性对码的传递依赖</text>
+  <text x="240" y="260" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#444441">↓ 消除主属性对码的部分 / 传递依赖</text>
+
+  <rect x="40" y="298" width="680" height="62" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.4"/>
+  <text x="68" y="322" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#633806">BCNF</text>
+  <text x="68" y="344" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#854F0B">每个依赖的决定因素都包含候选键</text>
+  <text x="240" y="336" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#444441">↓ 消除非平凡且非函数依赖的多值依赖</text>
+
+  <rect x="40" y="374" width="680" height="50" rx="10" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1.4"/>
+  <text x="68" y="405" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#2C2C2A">4NF</text>
+  <text x="140" y="405" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#5F5E5A">无非平凡多值依赖（实际应用一般不强制要求）</text>
+
+  <text x="560" y="405" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#888780">仅函数依赖 → 最高 BCNF</text>
+</svg>

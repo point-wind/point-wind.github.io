@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380">
+  <rect width="760" height="380" fill="#ffffff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="600" fill="#1a1a1a">CAP 理论与选择策略</text>
+
+  <text x="380" y="70" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#5F5E5A">分布式系统中，一致性、可用性、分区容忍性三者最多取其二</text>
+
+  <path d="M380 105 L195 245 L565 245 Z" fill="#F7F7F5" stroke="#888780" stroke-width="1.4"/>
+
+  <circle cx="380" cy="105" r="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="380" y="93" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0C447C">C 一致性</text>
+
+  <circle cx="195" cy="245" r="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+  <text x="165" y="275" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#085041">A 可用性</text>
+
+  <circle cx="565" cy="245" r="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
+  <text x="600" y="275" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#633806">P 分区容忍性</text>
+
+  <text x="380" y="172" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#888780">所有结点同一时刻数据相同</text>
+  <text x="195" y="303" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#888780">任何请求都有响应</text>
+  <text x="565" y="303" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#888780">网络分区时仍可工作</text>
+
+  <line x1="40" y1="325" x2="720" y2="325" stroke="#D3D1C7" stroke-width="1"/>
+
+  <rect x="45" y="340" width="200" height="30" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+  <text x="145" y="359" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#0C447C">CP → 参考 ACID（强一致）</text>
+
+  <rect x="275" y="340" width="200" height="30" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.2"/>
+  <text x="375" y="359" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#085041">AP → 参考 BASE（最终一致）</text>
+
+  <rect x="505" y="340" width="200" height="30" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.2"/>
+  <text x="605" y="359" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#791F1F">CA → 分区时无法完整操作</text>
+</svg>
