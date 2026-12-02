@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="100%" role="img">
+<title>嵌入式系统五层架构</title>
+<desc>从下到上依次为硬件层、抽象层、操作系统层、中间件层、应用层，BSP 位于抽象层</desc>
+<text x="340" y="30" text-anchor="middle" fill="#2C2C2A" font-size="15" font-weight="500">嵌入式系统五层架构（目标机环境）</text>
+
+<rect x="150" y="50" width="380" height="52" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="340" y="70" text-anchor="middle" dominant-baseline="central" fill="#633806" font-size="14" font-weight="500">应用层</text>
+<text x="340" y="88" text-anchor="middle" dominant-baseline="central" fill="#854F0B" font-size="12">具体应用软件</text>
+
+<rect x="150" y="112" width="380" height="52" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="340" y="132" text-anchor="middle" dominant-baseline="central" fill="#3C3489" font-size="14" font-weight="500">中间件层</text>
+<text x="340" y="150" text-anchor="middle" dominant-baseline="central" fill="#534AB7" font-size="12">管理资源与网络通信 · 连接独立应用的桥梁</text>
+
+<rect x="150" y="174" width="380" height="52" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="340" y="194" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-size="14" font-weight="500">操作系统层</text>
+<text x="340" y="212" text-anchor="middle" dominant-baseline="central" fill="#185FA5" font-size="12">EOS · 文件系统 · GUI · 网络系统 · 通用组件</text>
+
+<rect x="150" y="236" width="380" height="52" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="340" y="256" text-anchor="middle" dominant-baseline="central" fill="#085041" font-size="14" font-weight="500">抽象层</text>
+<text x="340" y="274" text-anchor="middle" dominant-baseline="central" fill="#0F6E56" font-size="12">硬件抽象 · BSP 板级支持包</text>
+
+<rect x="150" y="298" width="380" height="52" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="340" y="318" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A" font-size="14" font-weight="500">硬件层</text>
+<text x="340" y="336" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A" font-size="12">微处理器 · 存储器 · I/O 接口 · 总线 · 电源 · 时钟</text>
+
+<text x="340" y="380" text-anchor="middle" fill="#5F5E5A" font-size="12">BSP 面向硬件芯片驱动，为上层操作系统提供硬件管理支持</text>
+</svg>

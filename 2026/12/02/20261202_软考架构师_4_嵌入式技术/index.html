@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xn--6qqv7i14ofosyrb.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="系统架构设计师嵌入式技术知识点梳理：系统组成与特点、五层架构、安全攸关标准、处理器体系结构与分类、存储器、嵌入式操作系统、交叉开发，附典型真题。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="软考架构师 Day03 - 嵌入式技术">
+<meta property="og:url" content="https://你的用户名.github.io/2026/12/02/20261202_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_4_%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%8A%80%E6%9C%AF/index.html">
+<meta property="og:site_name" content="pointwind">
+<meta property="og:description" content="系统架构设计师嵌入式技术知识点梳理：系统组成与特点、五层架构、安全攸关标准、处理器体系结构与分类、存储器、嵌入式操作系统、交叉开发，附典型真题。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/emb-layered-architecture.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/emb-von-neumann-harvard.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/emb-processor-types.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/emb-cross-development.svg">
+<meta property="article:published_time" content="2026-12-02T11:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-02T11:40:00.000Z">
+<meta property="article:author" content="hbf">
+<meta property="article:tag" content="学习笔记">
+<meta property="article:tag" content="嵌入式">
+<meta property="article:tag" content="系统架构设计师">
+<meta property="article:tag" content="软考">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/emb-layered-architecture.svg">
+
+
+<link rel="canonical" href="https://你的用户名.github.io/2026/12/02/20261202_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_4_%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%8A%80%E6%9C%AF/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://你的用户名.github.io/2026/12/02/20261202_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_4_%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%8A%80%E6%9C%AF/","path":"2026/12/02/20261202_软考架构师_4_嵌入式技术/","title":"软考架构师 Day03 - 嵌入式技术"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>软考架构师 Day03 - 嵌入式技术 | pointwind</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">pointwind</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、复盘、别再踩同一个坑</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-archives"><a href="/archives" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-categories"><a href="/categories" rel="section"><i class="fa fa-folder fa-fw"></i>分类</a></li><li class="menu-item menu-item-tags"><a href="/tags" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-about"><a href="/about" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88-Day03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%8A%80%E6%9C%AF"><span class="nav-number">1.</span> <span class="nav-text">软考架构师 Day03 - 嵌入式技术</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%BF%B0"><span class="nav-number">1.1.</span> <span class="nav-text">一、嵌入式系统概述</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%9A%E4%B9%89"><span class="nav-number">1.1.1.</span> <span class="nav-text">1. 定义</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%A4%84%E7%90%86%E5%99%A8%E7%9A%84%E7%8E%AF%E5%A2%83%E9%80%82%E5%BA%94%E6%80%A7"><span class="nav-number">1.1.2.</span> <span class="nav-text">2. 嵌入式处理器的环境适应性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%85%AB%E4%B8%AA%E7%89%B9%E6%80%A7"><span class="nav-number">1.1.3.</span> <span class="nav-text">3. 嵌入式系统的八个特性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%88%86%E7%B1%BB"><span class="nav-number">1.1.4.</span> <span class="nav-text">4. 分类</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E4%BA%94%E5%B1%82%E6%9E%B6%E6%9E%84"><span class="nav-number">1.1.5.</span> <span class="nav-text">5. 五层架构</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6"><span class="nav-number">1.2.</span> <span class="nav-text">二、嵌入式软件</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%85%AD%E4%B8%AA%E4%B8%BB%E8%A6%81%E7%89%B9%E7%82%B9"><span class="nav-number">1.2.1.</span> <span class="nav-text">1. 六个主要特点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%B8%8E%E9%80%9A%E7%94%A8%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E7%9A%84%E5%B7%AE%E5%BC%82"><span class="nav-number">1.2.2.</span> <span class="nav-text">2. 与通用软件开发的差异</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%AE%89%E5%85%A8%E6%94%B8%E5%85%B3%E6%A0%87%E5%87%86-DO-178B"><span class="nav-number">1.3.</span> <span class="nav-text">三、安全攸关标准 DO-178B</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E7%9B%AE%E6%A0%87%EF%BC%9A%E4%BA%94%E4%B8%AA%E5%AE%89%E5%85%A8%E7%AD%89%E7%BA%A7"><span class="nav-number">1.3.1.</span> <span class="nav-text">1. 目标：五个安全等级</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%BF%87%E7%A8%8B%EF%BC%9A%E4%B8%89%E5%A4%A7%E8%BF%87%E7%A8%8B"><span class="nav-number">1.3.2.</span> <span class="nav-text">2. 过程：三大过程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%95%B0%E6%8D%AE"><span class="nav-number">1.3.3.</span> <span class="nav-text">3. 数据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-DO-178B-%E4%B8%8E-CMMI-%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="nav-number">1.3.4.</span> <span class="nav-text">4. DO-178B 与 CMMI 的区别</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%9C%9F%E9%A2%98%E4%B8%80"><span class="nav-number">1.4.</span> <span class="nav-text">四、真题一</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8"><span class="nav-number">1.5.</span> <span class="nav-text">五、嵌入式微处理器</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%B8%A4%E7%A7%8D%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84"><span class="nav-number">1.5.1.</span> <span class="nav-text">1. 两种体系结构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%88%86%E7%B1%BB"><span class="nav-number">1.5.2.</span> <span class="nav-text">2. 分类</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%9B%9B%E7%B1%BB%E5%A4%84%E7%90%86%E5%99%A8%E8%AF%A6%E8%A7%A3"><span class="nav-number">1.5.3.</span> <span class="nav-text">3. 四类处理器详解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%A4%9A%E6%A0%B8%E6%8A%80%E6%9C%AF"><span class="nav-number">1.5.4.</span> <span class="nav-text">4. 多核技术</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%AD%98%E5%82%A8%E5%99%A8"><span class="nav-number">1.6.</span> <span class="nav-text">六、嵌入式存储器</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F"><span class="nav-number">1.7.</span> <span class="nav-text">七、嵌入式操作系统</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E7%BB%84%E6%88%90%E4%B8%8E%E5%88%86%E7%B1%BB"><span class="nav-number">1.7.1.</span> <span class="nav-text">1. 组成与分类</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-EOS-%E7%9A%84%E4%BA%94%E4%B8%AA%E7%89%B9%E7%82%B9"><span class="nav-number">1.7.2.</span> <span class="nav-text">2. EOS 的五个特点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%8F%AF%E9%A2%84%E6%B5%8B%E6%80%A7%E4%B8%8E%E7%A1%AE%E5%AE%9A%E6%80%A7"><span class="nav-number">1.7.3.</span> <span class="nav-text">3. 可预测性与确定性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F-RTOS"><span class="nav-number">1.7.4.</span> <span class="nav-text">4. 实时操作系统 RTOS</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E4%BA%A4%E5%8F%89%E5%BC%80%E5%8F%91"><span class="nav-number">1.8.</span> <span class="nav-text">八、交叉开发</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%BA%A4%E5%8F%89%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E4%B8%89%E9%83%A8%E5%88%86"><span class="nav-number">1.8.1.</span> <span class="nav-text">1. 交叉开发环境三部分</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%BA%A4%E5%8F%89%E7%BC%96%E8%AF%91"><span class="nav-number">1.8.2.</span> <span class="nav-text">2. 交叉编译</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E4%BA%A4%E5%8F%89%E8%B0%83%E8%AF%95"><span class="nav-number">1.8.3.</span> <span class="nav-text">3. 交叉调试</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E7%9C%9F%E9%A2%98%E4%BA%8C"><span class="nav-number">1.9.</span> <span class="nav-text">九、真题二</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E3%80%81%E5%B0%8F%E7%BB%93"><span class="nav-number">1.10.</span> <span class="nav-text">十、小结</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">hbf</p>
+  <div class="site-description" itemprop="description">大数据 / AI / 读书 / 日记</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives">
+          <span class="site-state-item-count">5</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags">
+        <span class="site-state-item-count">15</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://你的用户名.github.io/2026/12/02/20261202_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_4_%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%8A%80%E6%9C%AF/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="hbf">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="pointwind">
+      <meta itemprop="description" content="大数据 / AI / 读书 / 日记">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="软考架构师 Day03 - 嵌入式技术 | pointwind">
+      <meta itemprop="description" content="系统架构设计师嵌入式技术知识点梳理：系统组成与特点、五层架构、安全攸关标准、处理器体系结构与分类、存储器、嵌入式操作系统、交叉开发，附典型真题。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          软考架构师 Day03 - 嵌入式技术
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-02 19:40:00" itemprop="dateCreated datePublished" datetime="2026-12-02T19:40:00+08:00">2026-12-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%BD%AF%E8%80%83%E5%A4%87%E8%80%83/" itemprop="url" rel="index"><span itemprop="name">软考备考</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">系统架构设计师嵌入式技术知识点梳理：系统组成与特点、五层架构、安全攸关标准、处理器体系结构与分类、存储器、嵌入式操作系统、交叉开发，附典型真题。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="软考架构师-Day03-嵌入式技术"><a href="#软考架构师-Day03-嵌入式技术" class="headerlink" title="软考架构师 Day03 - 嵌入式技术"></a>软考架构师 Day03 - 嵌入式技术</h1><blockquote>
+<p>学习日期：2026-12-02<br>专题：嵌入式技术<br>说明：本章节偶尔考到，一般占 2～3 分。新版教材对嵌入式的描述较为简略，但真题仍可能涉及补充内容，复习时以教材为主、适当扩展。</p>
+</blockquote>
+<p>今天继续软考架构师的备考，这一块是嵌入式技术。内容不算多，但概念细、术语多，尤其处理器分类和开发流程容易混淆，适合用结构化笔记梳理。</p>
+<hr>
+<h2 id="一、嵌入式系统概述"><a href="#一、嵌入式系统概述" class="headerlink" title="一、嵌入式系统概述"></a>一、嵌入式系统概述</h2><h3 id="1-定义"><a href="#1-定义" class="headerlink" title="1. 定义"></a>1. 定义</h3><p>嵌入式系统是以<strong>应用为中心</strong>、以<strong>计算机技术为基础</strong>，并将可配置与可裁减的软硬件集成于一体的<strong>专用计算机系统</strong>，需要满足应用对功能、可靠性、成本、体积和功耗等方面的严格要求。</p>
+<p>一般嵌入式系统由五部分组成：</p>
+<ol>
+<li><strong>嵌入式处理器</strong> —— 系统的核心</li>
+<li><strong>相关支撑硬件</strong> —— 存储器、定时器、总线、I&#x2F;O 接口及专用硬件</li>
+<li><strong>嵌入式操作系统</strong> —— 管理资源和应用软件的基础软件</li>
+<li><strong>支撑软件</strong> —— 为应用软件开发与运行提供公共服务、开发与调试能力</li>
+<li><strong>应用软件</strong> —— 为完成特定目标开发的软件</li>
+</ol>
+<h3 id="2-嵌入式处理器的环境适应性"><a href="#2-嵌入式处理器的环境适应性" class="headerlink" title="2. 嵌入式处理器的环境适应性"></a>2. 嵌入式处理器的环境适应性</h3><p>嵌入式系统常在恶劣环境下工作，处理器需抵抗高温、寒冷、电磁、加速度等影响。按工艺分为<strong>民用、工业、军用</strong>三个档次：</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>工作温度范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>民用级</td>
+<td>0℃ ～ 70℃</td>
+</tr>
+<tr>
+<td>工业级</td>
+<td>-40℃ ～ 85℃</td>
+</tr>
+<tr>
+<td>军用级</td>
+<td>-55℃ ～ 150℃</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>这组温度范围是高频考点，真题直接考过”某芯片工作温度 -45℃～85℃ 属于哪一级”（答案：工业级）。注意 -45℃ 虽略低于标准的 -40℃，但仍归工业级。</p>
+</blockquote>
+<h3 id="3-嵌入式系统的八个特性"><a href="#3-嵌入式系统的八个特性" class="headerlink" title="3. 嵌入式系统的八个特性"></a>3. 嵌入式系统的八个特性</h3><ol>
+<li><strong>专用性强</strong> —— 面向特定应用，把通用 CPU 中由板卡完成的任务集成到芯片内部，利于小型化</li>
+<li><strong>技术融合</strong> —— 融合计算机技术、通信技术、半导体技术和电子技术与行业应用</li>
+<li><strong>软硬一体、软件为主</strong> —— 有 IP 核，软硬件可高效设计、量体裁衣、去除冗余</li>
+<li><strong>资源少</strong> —— 通常只完成少数任务，管理资源少、成本低、结构简单</li>
+<li><strong>程序固化</strong> —— 软件固化在非易失存储器中，而非磁盘</li>
+<li><strong>需专门开发工具和环境</strong> —— 系统本身不具备开发能力，用户通常不能修改程序</li>
+<li><strong>体积小、价格低、性价比高、实时性强</strong></li>
+<li><strong>对安全性和可靠性要求高</strong></li>
+</ol>
+<h3 id="4-分类"><a href="#4-分类" class="headerlink" title="4. 分类"></a>4. 分类</h3><ul>
+<li>按用途：<strong>嵌入式实时系统</strong> &#x2F; <strong>嵌入式非实时系统</strong>；实时系统又分强实时、弱实时</li>
+<li>按安全性：<strong>安全攸关系统</strong> &#x2F; <strong>非安全攸关系统</strong></li>
+<li>最大特点：<strong>运行和开发在不同环境</strong>——运行环境称”目标机”，开发环境称”宿主机”</li>
+</ul>
+<h3 id="5-五层架构"><a href="#5-五层架构" class="headerlink" title="5. 五层架构"></a>5. 五层架构</h3><p>嵌入式系统（目标机环境）分为五层：</p>
+<p><img src="/images/emb-layered-architecture.svg" alt="嵌入式系统五层架构"></p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>硬件层</strong></td>
+<td>微处理器、存储器（ROM&#x2F;SDRAM&#x2F;Flash）、I&#x2F;O 接口（A&#x2F;D、D&#x2F;A）、通用设备、总线、电源、时钟</td>
+</tr>
+<tr>
+<td><strong>抽象层</strong></td>
+<td>对硬件抽象，为上层提供虚拟硬件资源；<strong>板级支持包 BSP</strong> 是面向硬件芯片或电路驱动的硬件驱动软件，为操作系统提供硬件管理支持</td>
+</tr>
+<tr>
+<td><strong>操作系统层</strong></td>
+<td>嵌入式操作系统、文件系统、图形用户接口、网络系统、通用组件等可配置模块</td>
+</tr>
+<tr>
+<td><strong>中间件层</strong></td>
+<td>位于操作系统之上，管理计算机资源和网络通信，连接两个独立应用的桥梁</td>
+</tr>
+<tr>
+<td><strong>应用层</strong></td>
+<td>具体应用软件</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>BSP 的位置和作用常考：它在<strong>硬件层与操作系统层之间</strong>，属于抽象层，用来屏蔽硬件差异。</p>
+</blockquote>
+<hr>
+<h2 id="二、嵌入式软件"><a href="#二、嵌入式软件" class="headerlink" title="二、嵌入式软件"></a>二、嵌入式软件</h2><h3 id="1-六个主要特点"><a href="#1-六个主要特点" class="headerlink" title="1. 六个主要特点"></a>1. 六个主要特点</h3><table>
+<thead>
+<tr>
+<th>特点</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>可剪裁性</td>
+<td>通过工具增减功能，删除不需要的模块，使系统更紧凑</td>
+</tr>
+<tr>
+<td>可配置性</td>
+<td>根据运行功能或性能需要被配置，支持能力扩展、变更和增量服务</td>
+</tr>
+<tr>
+<td>强实时性</td>
+<td>多数嵌入式系统属强实时，任务必须在规定时限内完成；<strong>算法优劣是影响实时性的主要原因</strong></td>
+</tr>
+<tr>
+<td>安全性</td>
+<td>系统在规定条件下和时间内不发生事故的能力</td>
+</tr>
+<tr>
+<td>可靠性</td>
+<td>系统在规定条件下和时间周期内执行所要求功能的能力</td>
+</tr>
+<tr>
+<td>高确定性</td>
+<td>运行的时间、状态和行为预先设计规划，不随时间、状态变迁而改变</td>
+</tr>
+</tbody></table>
+<h3 id="2-与通用软件开发的差异"><a href="#2-与通用软件开发的差异" class="headerlink" title="2. 与通用软件开发的差异"></a>2. 与通用软件开发的差异</h3><ol>
+<li>在宿主机（PC 或工作站）上用专门工具开发，生成二进制代码后卸载到目标机或固化在存储器上运行</li>
+<li>更强调软硬件协同工作的效率和稳定性</li>
+<li>开发结果通常固化在目标系统存储器或处理器内部存储器</li>
+<li>一般需要专门的开发工具、目标系统和测试设备</li>
+<li>对实时性要求更高</li>
+<li>对安全性和可靠性要求较高</li>
+<li>需充分考虑代码规模</li>
+<li>安全攸关系统中的软件还需满足特定领域对设计和代码的审定要求</li>
+<li>模块化设计——将较大程序按功能划分成若干模块，每个模块实现特定功能</li>
+</ol>
+<hr>
+<h2 id="三、安全攸关标准-DO-178B"><a href="#三、安全攸关标准-DO-178B" class="headerlink" title="三、安全攸关标准 DO-178B"></a>三、安全攸关标准 DO-178B</h2><p>DO-178B 为制造机载系统和设备的机载软件提供指导，使其在满足适航要求的安全性水平下完成预期功能。三方面指导：</p>
+<ul>
+<li>软件生命周期过程的<strong>目标</strong></li>
+<li>为满足目标要进行的<strong>活动</strong></li>
+<li>证明目标已达到的<strong>证据</strong>（软件生命周期数据）</li>
+</ul>
+<p><strong>目标、过程、数据是软件适航的基本要求。</strong></p>
+<h3 id="1-目标：五个安全等级"><a href="#1-目标：五个安全等级" class="headerlink" title="1. 目标：五个安全等级"></a>1. 目标：五个安全等级</h3><p>标准规定了软件生命周期需达到的 <strong>66 个目标</strong>。按软件在系统中的重要程度分 A～E 五级，不同等级需达到的目标数量不同：</p>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>失效状态</th>
+<th>后果</th>
+<th>目标数量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>灾难性的</td>
+<td>软件异常导致航空器无法安全飞行和着陆</td>
+<td>66</td>
+</tr>
+<tr>
+<td>B</td>
+<td>危险性的</td>
+<td>严重降低航空器或机组克服不利运行条件的能力</td>
+<td>65</td>
+</tr>
+<tr>
+<td>C</td>
+<td>严重的</td>
+<td>显著降低航空器或机组克服不利运行条件的能力</td>
+<td>58</td>
+</tr>
+<tr>
+<td>D</td>
+<td>轻微的</td>
+<td>略微降低航空器或机组克服不利运行条件的能力</td>
+<td>32</td>
+</tr>
+<tr>
+<td>E</td>
+<td>没有影响</td>
+<td>不影响航空器或机组任何能力</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>表中 C&#x2F;D&#x2F;E 级目标数量按 DO-178B 标准补全（课件原表格此处识别不完整）。A 级 66 个目标是课件明确给出的数字。</p>
+</blockquote>
+<h3 id="2-过程：三大过程"><a href="#2-过程：三大过程" class="headerlink" title="2. 过程：三大过程"></a>2. 过程：三大过程</h3><p>软件生命周期分为<strong>软件计划过程、软件开发过程、软件综合过程</strong>，后两者各含 4 个子过程。</p>
+<p><strong>软件开发过程</strong>——生产软件产品的所有活动（自顶向下、由粗及细）：</p>
+<table>
+<thead>
+<tr>
+<th>子过程</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>软件需求过程</td>
+<td>根据系统生命周期输出开发软件高层需求</td>
+</tr>
+<tr>
+<td>软件设计过程</td>
+<td>细化高层需求，开发软件体系结构和低层需求</td>
+</tr>
+<tr>
+<td>软件编码过程</td>
+<td>根据体系结构和低层需求编写源代码</td>
+</tr>
+<tr>
+<td>集成过程</td>
+<td>对源代码和目标码编译、链接并加载到目标机</td>
+</tr>
+</tbody></table>
+<p><strong>软件综合过程</strong>——验证、管理、控制软件产品：</p>
+<table>
+<thead>
+<tr>
+<th>子过程</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>软件验证过程</td>
+<td>对软件产品和验证结果做技术评估，保证正确性、合理性、完整性、一致性、无歧义性</td>
+</tr>
+<tr>
+<td>软件配置管理过程</td>
+<td>配置标识、基线建立、更改控制、软件产品归档</td>
+</tr>
+<tr>
+<td>软件质量保证过程</td>
+<td>对数据和过程审计，评价过程及输出，保证目标实现、缺陷检测</td>
+</tr>
+<tr>
+<td>审定联络过程</td>
+<td>软件研制单位与合格审查机构之间的交流沟通</td>
+</tr>
+</tbody></table>
+<p><strong>软件计划过程</strong>——策划和协调所有活动，预测过程和数据是否符合适航要求，制订计划和标准。</p>
+<h3 id="3-数据"><a href="#3-数据" class="headerlink" title="3. 数据"></a>3. 数据</h3><p>DO-178B 把软件生命周期中产生的<strong>文档、代码、报表、记录</strong>等所有产品统称为软件生命周期数据。</p>
+<h3 id="4-DO-178B-与-CMMI-的区别"><a href="#4-DO-178B-与-CMMI-的区别" class="headerlink" title="4. DO-178B 与 CMMI 的区别"></a>4. DO-178B 与 CMMI 的区别</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>CMMI</th>
+<th>DO-178B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>视角</td>
+<td>过程改进，覆盖个人、项目、组织三个层次</td>
+<td>适航审定，关注项目软件质量对安全性的影响</td>
+</tr>
+<tr>
+<td>范围</td>
+<td>覆盖过程范围更广</td>
+<td>覆盖过程范围比 CMMI 少</td>
+</tr>
+<tr>
+<td>组成</td>
+<td>由实践组成，是各行业最佳实践的抽象提炼</td>
+<td>由目标、活动与数据组成，要求更具体，对过程输出（数据）有明确要求</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>集成系统、软件、硬件等多视角，措辞需兼顾多场景，易产生歧义</td>
+<td>聚焦软件，更易为软件工程师理解（不代表容易做到）</td>
+</tr>
+</tbody></table>
+<p>结论：<strong>DO-178B 比 CMMI 的目标更清晰、要求更具体，且专门针对安全攸关软件。</strong></p>
+<hr>
+<h2 id="四、真题一"><a href="#四、真题一" class="headerlink" title="四、真题一"></a>四、真题一</h2><p><strong>第 1 题</strong> 芯片的工作温度范围在 -45℃～85℃ 是（ ）级别的芯片。</p>
+<p>A. 军用级　B. 民用级　C. 通用级　D. 工业级</p>
+<p><strong>答案：D</strong>（工业级 -40℃～85℃）</p>
+<p><strong>第 2 题</strong> 以下关于嵌入式系统的说法中，正确的是（ ）。</p>
+<p>A. 嵌入式系统是软硬一体，以软件为主，且通用的<br>B. 嵌入式系统开发和编译调试可以在一台设备上完成<br>C. 嵌入式系统通常屏蔽操作系统的复杂性，直接运行特定的应用程序<br>D. 嵌入式系统分为硬件层、抽象层、操作系统层、应用层等 4 层</p>
+<p><strong>答案：C</strong></p>
+<ul>
+<li>A 错在”通用”——嵌入式是<strong>专用</strong>系统</li>
+<li>B 错在”一台设备”——开发和运行在宿主机&#x2F;目标机<strong>两个环境</strong></li>
+<li>D 错在”4 层”——是<strong>5 层</strong>，漏了中间件层</li>
+</ul>
+<hr>
+<h2 id="五、嵌入式微处理器"><a href="#五、嵌入式微处理器" class="headerlink" title="五、嵌入式微处理器"></a>五、嵌入式微处理器</h2><h3 id="1-两种体系结构"><a href="#1-两种体系结构" class="headerlink" title="1. 两种体系结构"></a>1. 两种体系结构</h3><p><img src="/images/emb-von-neumann-harvard.svg" alt="冯诺依曼与哈佛结构对比"></p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>冯诺依曼结构</th>
+<th>哈佛结构</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>别名</td>
+<td>普林斯顿结构</td>
+<td>并行体系结构</td>
+</tr>
+<tr>
+<td>存储空间</td>
+<td>程序指令存储器与数据存储器<strong>合并</strong></td>
+<td>程序与数据存储在<strong>不同</strong>存储空间，独立编址、独立访问</td>
+</tr>
+<tr>
+<td>总线</td>
+<td>单一地址总线和数据总线</td>
+<td>两套独立的地址总线和数据总线</td>
+</tr>
+<tr>
+<td>指令与数据宽度</td>
+<td>相同</td>
+<td>可不同</td>
+</tr>
+<tr>
+<td>并行性</td>
+<td>取指令和取操作数不能同时进行</td>
+<td>一个机器周期内可同时获取指令字和操作数</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>高速运算时传输通道出现<strong>瓶颈效应</strong></td>
+<td>数据吞吐率提高约 1 倍</td>
+</tr>
+<tr>
+<td>应用</td>
+<td>通用计算机</td>
+<td>DSP 等嵌入式处理器</td>
+</tr>
+</tbody></table>
+<p>冯诺依曼结构执行指令时先从存储器取指令解码，再取操作数执行运算，单条指令也要耗费几个甚至几十个周期。</p>
+<h3 id="2-分类"><a href="#2-分类" class="headerlink" title="2. 分类"></a>2. 分类</h3><p><strong>按字长宽度</strong>：4 位、8 位、16 位、32 位、64 位。一般把 16 位及以下称为嵌入式<strong>微控制器</strong>，32 位及以上称为嵌入式<strong>微处理器</strong>。</p>
+<p><strong>按系统集成度</strong>：</p>
+<ul>
+<li>微处理器内部仅含单纯中央处理器单元 → 一般用途型微处理器</li>
+<li>将 CPU、ROM、RAM 及 I&#x2F;O 等集成到同一芯片 → 单芯片微控制器</li>
+</ul>
+<p><strong>按用途</strong>：微控制器 MCU、微处理器 MPU、数字信号处理器 DSP、片上系统 SoC。</p>
+<p><img src="/images/emb-processor-types.svg" alt="嵌入式处理器分类"></p>
+<h3 id="3-四类处理器详解"><a href="#3-四类处理器详解" class="headerlink" title="3. 四类处理器详解"></a>3. 四类处理器详解</h3><p><strong>微控制器 MCU</strong></p>
+<p>集成 ROM&#x2F;EPROM、RAM、总线、总线逻辑、定时&#x2F;计数器、看门狗、I&#x2F;O、串行口、脉宽调制输出、A&#x2F;D、D&#x2F;A、Flash RAM、EEPROM 等必要功能和外设。最大特点是<strong>单片化</strong>，体积大大减小，功耗和成本下降、可靠性提高，片上外设资源丰富，适合控制，是嵌入式系统工业的主流。典型代表是<strong>单片机</strong>。</p>
+<p><strong>微处理器 MPU</strong></p>
+<p>由通用计算机中的 CPU 演变而来，32 位以上、性能较高、价格也较高。只保留与嵌入式应用紧密相关的功能硬件，去除冗余，以最低功耗和资源实现特殊要求。相比工业控制计算机，具有体积小、重量轻、成本低、可靠性高的优点。常见有 ARM、MIPS、PowerPC。</p>
+<p><strong>数字信号处理器 DSP</strong></p>
+<p>专门用于信号处理，在系统结构和指令算法方面特殊设计，编译效率和指令执行速度很高。<strong>采用哈佛结构、流水线处理</strong>，处理速度比最快的 CPU 还快 10～50 倍。广泛用于数字滤波、FFT、谱分析。</p>
+<p><strong>片上系统 SoC</strong></p>
+<p>追求产品系统最大包容的集成器件。最大特点是实现<strong>软硬件无缝结合</strong>，直接在处理器片内嵌入操作系统的代码模块。是有专用目标的集成电路，包含完整系统和嵌入式软件全部内容。</p>
+<h3 id="4-多核技术"><a href="#4-多核技术" class="headerlink" title="4. 多核技术"></a>4. 多核技术</h3><p>多核指多个微处理器内核封装在一起、集成在一个电路中。相比多 CPU，降低了功耗和体积，由操作系统调度，多进程、多线程并发。</p>
+<p><strong>两种协调方式</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SMP</strong>（对称多处理）</td>
+<td>2 个或多个完全一样的处理器封装在一个芯片内，达到双倍或接近双倍处理性能</td>
+</tr>
+<tr>
+<td><strong>AMP</strong>（非对称多处理）</td>
+<td>2 个处理内核彼此不同，各自处理特定功能，在软件协调下分担不同计算任务</td>
+</tr>
+</tbody></table>
+<p><strong>多核 CPU 的调度算法</strong>：</p>
+<ul>
+<li><strong>全局队列调度</strong> —— 操作系统维护一个全局任务等待队列，有 CPU 空闲就从队列中取就绪任务执行。CPU 核心利用率高</li>
+<li><strong>局部队列调度</strong> —— 为每个 CPU 内核维护局部任务等待队列，核心空闲时从本核心队列取任务。优点是无需在多个 CPU 之间切换</li>
+</ul>
+<hr>
+<h2 id="六、嵌入式存储器"><a href="#六、嵌入式存储器" class="headerlink" title="六、嵌入式存储器"></a>六、嵌入式存储器</h2><p>嵌入式系统的程序代码固化在非易失存储器中，常见五类 ROM：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>全称</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MASK ROM</strong></td>
+<td>掩膜只读存储器</td>
+<td>制造商先制作含原始数据的样本再大量复制，资料<strong>永远无法修改</strong>，成本低</td>
+</tr>
+<tr>
+<td><strong>PROM</strong></td>
+<td>可编程只读存储器</td>
+<td>用刻录机写入，<strong>只能写一次</strong>，又称”一次可编程只读存储器”；出厂内容全为 1，用户把某些单元写为 0</td>
+</tr>
+<tr>
+<td><strong>EPROM</strong></td>
+<td>可擦可编程只读存储器</td>
+<td>可擦除后重新编程；写入前须用<strong>紫外线照射</strong>透明视窗清除，封装中有”石英玻璃窗”，编程后用黑色不干胶盖住防阳光直射</td>
+</tr>
+<tr>
+<td><strong>EEPROM</strong></td>
+<td>电可擦可编程只读存储器</td>
+<td>功能同 EPROM，用约 <strong>20V 电压</strong>电擦除，可用电信号写入；多用于即插即用（PnP）接口</td>
+</tr>
+<tr>
+<td><strong>Flash Memory</strong></td>
+<td>快闪存储器</td>
+<td>可直接在主机板上修改内容而无需拔下 IC，掉电不丢失；写入前须先清除原资料，缺点是写入速度慢</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>区分 EEPROM 和 Flash 的关键：EEPROM 按字节电擦除，Flash 按块擦除，因此 Flash 写入慢但密度高、成本低。</p>
+</blockquote>
+<hr>
+<h2 id="七、嵌入式操作系统"><a href="#七、嵌入式操作系统" class="headerlink" title="七、嵌入式操作系统"></a>七、嵌入式操作系统</h2><h3 id="1-组成与分类"><a href="#1-组成与分类" class="headerlink" title="1. 组成与分类"></a>1. 组成与分类</h3><p>嵌入式操作系统通常包括与硬件相关的底层驱动软件、系统内核、设备驱动接口、通信协议、图形界面、标准化浏览器等，负责全部软硬件资源分配、任务调度，控制协调并发活动。</p>
+<p>分为两类：</p>
+<ul>
+<li><strong>嵌入式实时操作系统</strong> —— 面向控制、通信领域。如 VxWorks、Nucleus、μC&#x2F;OS-Ⅱ、嵌入式 Linux、Windows Embedded</li>
+<li><strong>非实时嵌入式操作系统</strong> —— 面向消费电子。如 Android、iOS、WinCE</li>
+</ul>
+<h3 id="2-EOS-的五个特点"><a href="#2-EOS-的五个特点" class="headerlink" title="2. EOS 的五个特点"></a>2. EOS 的五个特点</h3><p>与通用操作系统相比：</p>
+<ol>
+<li><strong>微型化</strong> —— 平台无大容量内存、几乎没有外存，必须小巧、占用资源少</li>
+<li><strong>代码质量高</strong> —— 存储空间宝贵，代码要精简</li>
+<li><strong>专业化</strong> —— 硬件平台多样、处理器更新快，需良好适应性和移植性</li>
+<li><strong>实时性强</strong> —— 广泛用于过程控制、数据采集、通信、多媒体信息处理等实时响应场合</li>
+<li><strong>可裁减和可配置</strong> —— 根据应用特点和具体要求灵活配置、合理裁减</li>
+</ol>
+<h3 id="3-可预测性与确定性"><a href="#3-可预测性与确定性" class="headerlink" title="3. 可预测性与确定性"></a>3. 可预测性与确定性</h3><p>安全攸关系统要求投入运行前即具有<strong>确定性</strong>和<strong>可预测性</strong>：</p>
+<ul>
+<li><strong>可预测性</strong> —— 运行之前，功能、响应特性和执行结果可预测</li>
+<li><strong>确定性</strong> —— 给定初始状态和输入条件下，在确定的时间内给出确定的结果</li>
+</ul>
+<h3 id="4-实时操作系统-RTOS"><a href="#4-实时操作系统-RTOS" class="headerlink" title="4. 实时操作系统 RTOS"></a>4. 实时操作系统 RTOS</h3><p>外界事件或数据产生时，能以足够快的速度处理，处理结果又能在规定时间内控制生产过程或做出快速响应，并控制所有实时任务协调一致运行。<strong>及时响应和高可靠性</strong>是主要特点。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>硬实时</strong></td>
+<td>规定时间内<strong>必须</strong>完成操作，在操作系统设计时保证</td>
+</tr>
+<tr>
+<td><strong>软实时</strong></td>
+<td>按任务优先级<strong>尽可能快</strong>完成即可</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="八、交叉开发"><a href="#八、交叉开发" class="headerlink" title="八、交叉开发"></a>八、交叉开发</h2><p>嵌入式系统最大特点是<strong>运行和开发在不同环境</strong>——开发环境是宿主机，运行环境是目标机。</p>
+<h3 id="1-交叉开发环境三部分"><a href="#1-交叉开发环境三部分" class="headerlink" title="1. 交叉开发环境三部分"></a>1. 交叉开发环境三部分</h3><ol>
+<li>运行在宿主机和目标机上的<strong>交叉开发工具和实用程序</strong></li>
+<li>运行在目标机上的高性能、可裁剪的<strong>实时操作系统</strong></li>
+<li>连接宿主机和目标机的<strong>多种通信方式</strong>（以太网、USB、串口等）</li>
+</ol>
+<h3 id="2-交叉编译"><a href="#2-交叉编译" class="headerlink" title="2. 交叉编译"></a>2. 交叉编译</h3><p>嵌入式软件开发采用的编译方式是<strong>交叉编译</strong>：在一个平台上生成可在另一个平台上执行的代码。</p>
+<p>不同体系结构有不同指令系统，不同 CPU 需要相应编译器。交叉编译就像翻译，把相同程序代码翻译成不同 CPU 对应的可执行二进制文件。开发时需借助宿主机（通用计算机）编译出目标机的可执行代码。</p>
+<h3 id="3-交叉调试"><a href="#3-交叉调试" class="headerlink" title="3. 交叉调试"></a>3. 交叉调试</h3><p>编译链接后进入调试阶段。与通用软件调试的区别：</p>
+<ul>
+<li>调试器运行在<strong>宿主机</strong>的通用操作系统上</li>
+<li>被调试进程运行在<strong>目标机</strong>的嵌入式操作系统中</li>
+<li>两者通过<strong>串口或网络</strong>通信</li>
+<li>调试器可控制、访问被调试进程，读取当前状态，改变运行状态</li>
+</ul>
+<p><img src="/images/emb-cross-development.svg" alt="交叉编译与交叉调试"></p>
+<hr>
+<h2 id="九、真题二"><a href="#九、真题二" class="headerlink" title="九、真题二"></a>九、真题二</h2><p><strong>第 1 题</strong> 嵌入式处理器是嵌入式系统的核心部件，一般可分为嵌入式微处理器（MPU）、微控制器（MCU）、数字信号处理器（DSP）和片上系统（SoC）。以下叙述中，错误的是（ ）。</p>
+<p>A. MPU 在安全性和可靠性等方面进行增强，适用于运算量较大的智能系统<br>B. MCU 典型代表是单片机，体积小从而使功耗和成本下降<br>C. DSP 处理器对系统结构和指令进行了特殊设计，适合数字信号处理<br>D. SoC 是一个有专用目标的集成电路，其中包括完整系统并有嵌入式软件的全部内容</p>
+<p><strong>答案：A</strong></p>
+<p>“在安全性和可靠性等方面进行增强”是 MCU 相对 MPU 的特点；MPU 的特征是 32 位以上、性能高、只保留与嵌入式应用相关的功能硬件。</p>
+<p><strong>第 2 题</strong> 以下描述中，（ ）不是嵌入式操作系统的特点。</p>
+<p>A. 面向应用，可以进行裁剪和移植<br>B. 用于特定领域，不需要支持多任务<br>C. 可靠性高，无需人工干预独立运行，并处理各类事件和故障<br>D. 要求编码体积小，能够在嵌入式系统的有效存储空间内运行</p>
+<p><strong>答案：B</strong></p>
+<p>EOS 需要支持多任务并负责任务调度，”不需要支持多任务”是错的。</p>
+<p><strong>第 3 题</strong> M2M 全称 Machine to Machine，指数据从一台终端传送到另一台终端，即机器与机器的对话。M2M 应用系统构成有（ ），其中（ ）对获得的数据进行加工分析，提供决策依据。</p>
+<p>第一空选项：<br>A. 智能化机器、M2M 硬件、通信网络、中间件、应用<br>B. 智能化机器、M2M 硬件、工业总线、中间件、工业软件<br>C. 传感器、M2M 硬件、工业总线、中间件、应用<br>D. 传感器、M2M 硬件、通信网络、中间件、应用</p>
+<p>第二空选项：A. 传感器　B. M2M 硬件　C. 工业总线　D. 应用</p>
+<p><strong>答案：A、D</strong></p>
+<p>M2M 系统构成：智能化机器、M2M 硬件、通信网络、中间件、应用；其中<strong>应用层</strong>对数据进行加工分析、提供决策依据。</p>
+<p><strong>第 4 题</strong> 以下关于嵌入式系统开发的叙述，正确的是（ ）。</p>
+<p>A. 宿主机与目标机之间只需要建立逻辑连接<br>B. 宿主机与目标机之间只能采用串口通信方式<br>C. 在宿主机上必须采用交叉编译器来生成目标机的可执行代码<br>D. 调试器与被调试程序必须安装在同一台机器上</p>
+<p><strong>答案：C</strong></p>
+<ul>
+<li>A 错 —— 需要建立<strong>物理连接</strong></li>
+<li>B 错 —— 通信方式包括以太网、USB、串口等多种</li>
+<li>D 错 —— 交叉调试中调试器在宿主机、被调试程序在目标机，分属两台机器</li>
+</ul>
+<hr>
+<h2 id="十、小结"><a href="#十、小结" class="headerlink" title="十、小结"></a>十、小结</h2><p>这一章考点集中在四处：</p>
+<ol>
+<li><strong>基础概念</strong> —— 嵌入式系统的组成、五层架构、BSP 的位置与作用、八项特性</li>
+<li><strong>处理器</strong> —— 冯诺依曼与哈佛结构的区别、MCU&#x2F;MPU&#x2F;DSP&#x2F;SoC 各自特点、温度等级</li>
+<li><strong>标准与开发</strong> —— DO-178B 的目标&#x2F;过程&#x2F;数据、与 CMMI 的区别、交叉编译与交叉调试</li>
+<li><strong>真题高频</strong> —— 概念辨析题（”以下说法正确的是&#x2F;错误的是”）占多数，注意区分易混概念</li>
+</ol>
+<p>本章整体偏记忆，但题目常在高相似度的选项间设陷阱（如”4 层 vs 5 层”、”通用 vs 专用”、”一台设备 vs 两台设备”），复习时建议对照真题逐项排除，而不是只背结论。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E8%BD%AF%E8%80%83/" rel="tag"># 软考</a>
+              <a href="/tags/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E5%B8%88/" rel="tag"># 系统架构设计师</a>
+              <a href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" rel="tag"># 学习笔记</a>
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag"># 嵌入式</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/01/20261201_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_3_%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/" rel="prev" title="软考架构师 Day02 - 数据库系统知识">
+                  <i class="fa fa-angle-left"></i> 软考架构师 Day02 - 数据库系统知识
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">hbf</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
