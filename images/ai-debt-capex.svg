@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">五大科技巨头 AI 资本支出（亿美元）</text>
+<text x="450" y="80" text-anchor="middle" font-size="14" fill="#666">摩根士丹利测算 · 2026 → 2027 近乎翻倍</text>
+<!-- axes -->
+<line x1="120" y1="420" x2="820" y2="420" stroke="#bbb" stroke-width="2"/>
+<!-- bar 2026: 5800 -> height 160 -->
+<rect x="250" y="260" width="160" height="160" rx="6" fill="#5b8def"/>
+<text x="330" y="248" text-anchor="middle" font-size="24" font-weight="700" fill="#2c5fbf">5800</text>
+<text x="330" y="448" text-anchor="middle" font-size="16" fill="#444">2026 年</text>
+<!-- bar 2027: 10500 -> height 290 -->
+<rect x="530" y="130" width="160" height="290" rx="6" fill="#e05252"/>
+<text x="610" y="118" text-anchor="middle" font-size="24" font-weight="700" fill="#c13030">10500</text>
+<text x="610" y="448" text-anchor="middle" font-size="16" fill="#444">2027 年（预测）</text>
+<text x="450" y="482" text-anchor="middle" font-size="13" fill="#888">10500 亿美元 ≈ 瑞士全年 GDP，高于沙特一年 GDP</text>
+</svg>

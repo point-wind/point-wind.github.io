@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">三个可操作的风险监测点</text>
+<text x="450" y="80" text-anchor="middle" font-size="14" fill="#666">不必立刻清仓，但要盯紧信号变化</text>
+<g>
+<rect x="50" y="115" width="255" height="300" rx="10" fill="#fff" stroke="#5b8def" stroke-width="2"/>
+<text x="177" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#2c5fbf">① 区分两类公司</text>
+<text x="72" y="200" font-size="14" fill="#444">严格区分 AI 建造者与</text>
+<text x="72" y="225" font-size="14" fill="#444">AI 受益者</text>
+<text x="72" y="265" font-size="13" fill="#666">建造者逐步减仓</text>
+<text x="72" y="290" font-size="13" fill="#666">受益者重点关注</text>
+<text x="72" y="335" font-size="13" fill="#666">最后能活下来做大</text>
+<text x="72" y="360" font-size="13" fill="#666">的不会超过 5%</text>
+</g>
+<g>
+<rect x="322" y="115" width="255" height="300" rx="10" fill="#fff" stroke="#e05252" stroke-width="2"/>
+<text x="449" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#c13030">② 盯紧 Meta 融资</text>
+<text x="344" y="200" font-size="14" fill="#444">杠杆最高，AI 支出</text>
+<text x="344" y="225" font-size="14" fill="#444">同比 +120%</text>
+<text x="344" y="265" font-size="13" fill="#666">危险信号：通过 SPV</text>
+<text x="344" y="290" font-size="13" fill="#666">（特殊目的载体）融资</text>
+<text x="344" y="335" font-size="13" fill="#666">债务出表 ≠ 风险消失</text>
+<text x="344" y="360" font-size="13" fill="#666">类似 2007 年的 MBS</text>
+</g>
+<g>
+<rect x="594" y="115" width="255" height="300" rx="10" fill="#fff" stroke="#3aa574" stroke-width="2"/>
+<text x="721" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#25875a">③ 监测两个数据</text>
+<text x="616" y="200" font-size="14" fill="#444">自由现金流：</text>
+<text x="616" y="225" font-size="13" fill="#666">2 家以上连续两季为负</text>
+<text x="616" y="255" font-size="14" fill="#444">高收益债利差：</text>
+<text x="616" y="280" font-size="13" fill="#666">当前 3.5%（历史低位）</text>
+<text x="616" y="305" font-size="13" fill="#666">单月走阔 &gt;1 个百分点</text>
+<text x="616" y="345" font-size="13" fill="#666">即为调整前可靠早期信号</text>
+</g>
+<text x="450" y="455" text-anchor="middle" font-size="13" fill="#888">核心判断：AI ≠ 泡沫，但过度杠杆会催生泡沫</text>
+</svg>

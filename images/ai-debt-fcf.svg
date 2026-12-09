@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">2026 Q1 自由现金流同比变化</text>
+<text x="450" y="80" text-anchor="middle" font-size="14" fill="#666">巨头现金奶牛失速，AI 支出却每季增长 20%+</text>
+<line x1="280" y1="120" x2="280" y2="420" stroke="#bbb" stroke-width="2"/>
+<text x="280" y="112" text-anchor="middle" font-size="13" fill="#888">0%</text>
+<!-- Amazon -42% -->
+<text x="265" y="168" text-anchor="end" font-size="16" fill="#444">亚马逊</text>
+<rect x="280" y="148" width="252" height="30" rx="4" fill="#5bc98c"/>
+<text x="542" y="169" font-size="15" font-weight="700" fill="#2a9c63">-42%</text>
+<!-- Meta -56% -->
+<text x="265" y="248" text-anchor="end" font-size="16" fill="#444">Meta</text>
+<rect x="280" y="228" width="336" height="30" rx="4" fill="#e05252"/>
+<text x="626" y="249" font-size="15" font-weight="700" fill="#c13030">-56%</text>
+<!-- Microsoft +12% -->
+<text x="265" y="328" text-anchor="end" font-size="16" fill="#444">微软</text>
+<rect x="280" y="308" width="72" height="30" rx="4" fill="#8fb8f0"/>
+<text x="362" y="329" font-size="15" font-weight="700" fill="#2c5fbf">+12%</text>
+<!-- Google +15% -->
+<text x="265" y="408" text-anchor="end" font-size="16" fill="#444">谷歌</text>
+<rect x="280" y="388" width="90" height="30" rx="4" fill="#8fb8f0"/>
+<text x="380" y="409" font-size="15" font-weight="700" fill="#2c5fbf">+15%</text>
+<text x="450" y="470" text-anchor="middle" font-size="13" fill="#888">每花 1 元搞 AI，超过 4 毛是借来的</text>
+</svg>

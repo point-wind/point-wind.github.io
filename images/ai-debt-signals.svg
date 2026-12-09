@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">摩根士丹利：AI 周期四大预警信号</text>
+<text x="450" y="76" text-anchor="middle" font-size="14" fill="#666">当前状态：两个红灯 · 一个橙灯 · 一个黄转红</text>
+<!-- signal cards -->
+<g>
+<rect x="60" y="110" width="380" height="150" rx="10" fill="#fff" stroke="#e05252" stroke-width="2"/>
+<circle cx="95" cy="145" r="14" fill="#e05252"/>
+<text x="120" y="152" font-size="15" font-weight="700" fill="#c13030">信号一 · 红灯</text>
+<text x="80" y="190" font-size="16" font-weight="700" fill="#222">债务增速 &gt; 盈利增速</text>
+<text x="80" y="220" font-size="13" fill="#666">四大巨头净债务增速 &gt;50%</text>
+<text x="80" y="243" font-size="13" fill="#666">净利润增速仅 20%–30%</text>
+</g>
+<g>
+<rect x="460" y="110" width="380" height="150" rx="10" fill="#fff" stroke="#f0a030" stroke-width="2"/>
+<circle cx="495" cy="145" r="14" fill="#f0a030"/>
+<text x="520" y="152" font-size="15" font-weight="700" fill="#c07a10">信号二 · 黄转红</text>
+<text x="480" y="190" font-size="16" font-weight="700" fill="#222">杠杆融资增速 &gt; 高质量信用</text>
+<text x="480" y="220" font-size="13" fill="#666">Q1 垃圾债发行同比 +32%</text>
+<text x="480" y="243" font-size="13" fill="#666">48% 流向成立不到 3 年的 AI 初创</text>
+</g>
+<g>
+<rect x="60" y="285" width="380" height="150" rx="10" fill="#fff" stroke="#e05252" stroke-width="2"/>
+<circle cx="95" cy="320" r="14" fill="#e05252"/>
+<text x="120" y="327" font-size="15" font-weight="700" fill="#c13030">信号三 · 红灯</text>
+<text x="80" y="365" font-size="16" font-weight="700" fill="#222">并购活动超出长期趋势</text>
+<text x="80" y="395" font-size="13" fill="#666">Q1 全球 AI 并购 2080 亿美元，同比 +87%</text>
+<text x="80" y="418" font-size="13" fill="#666">4 月单月三起百亿美元并购</text>
+</g>
+<g>
+<rect x="460" y="285" width="380" height="150" rx="10" fill="#fff" stroke="#f0a030" stroke-width="2"/>
+<circle cx="495" cy="320" r="14" fill="#f0a030"/>
+<text x="520" y="327" font-size="15" font-weight="700" fill="#c07a10">信号四 · 橙灯</text>
+<text x="480" y="365" font-size="16" font-weight="700" fill="#222">PE 加速入场，自有出资下降</text>
+<text x="480" y="395" font-size="13" fill="#666">PE 平均杠杆 4.7 倍（2007 峰值 5.2 倍）</text>
+<text x="480" y="418" font-size="13" fill="#666">自有出资从 40–50% 降至 30% 以下</text>
+</g>
+<text x="450" y="480" text-anchor="middle" font-size="13" fill="#888">大摩判断：四个信号或在 2026 年底前全部亮起</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">AI 建造者 vs AI 受益者</text>
+<text x="450" y="80" text-anchor="middle" font-size="14" fill="#666">技术成功 ≠ 投资成功，两类公司风险收益天壤之别</text>
+<!-- left -->
+<rect x="60" y="110" width="370" height="320" rx="10" fill="#fff" stroke="#e05252" stroke-width="2"/>
+<text x="245" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#c13030">AI 建造者</text>
+<text x="245" y="178" text-anchor="middle" font-size="13" fill="#888">重资产 · 疯狂砸钱建基础设施</text>
+<text x="90" y="220" font-size="15" fill="#333">代表：英伟达、AMD、台积电、</text>
+<text x="90" y="245" font-size="15" fill="#333">亚马逊、微软、谷歌</text>
+<text x="90" y="285" font-size="14" fill="#c13030">特征：资本支出巨大、债务压力上升</text>
+<text x="90" y="315" font-size="14" fill="#c13030">英伟达 2022 年底至今涨近 8 倍</text>
+<text x="90" y="345" font-size="14" fill="#c13030">估值风险最高，需求下滑即回调</text>
+<rect x="90" y="380" width="310" height="34" rx="6" fill="#fdeaea"/>
+<text x="245" y="403" text-anchor="middle" font-size="15" font-weight="700" fill="#c13030">策略：逐步减仓，切勿追高</text>
+<!-- right -->
+<rect x="470" y="110" width="370" height="320" rx="10" fill="#fff" stroke="#3aa574" stroke-width="2"/>
+<text x="655" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#25875a">AI 受益者</text>
+<text x="655" y="178" text-anchor="middle" font-size="13" fill="#888">轻资产 · 用 AI 提升效率与利润</text>
+<text x="500" y="220" font-size="15" fill="#333">代表：Adobe、Salesforce、Intuit、</text>
+<text x="500" y="245" font-size="15" fill="#333">ServiceNow、沃尔玛、彭博</text>
+<text x="500" y="285" font-size="14" fill="#25875a">特征：资本支出小、现金流健康</text>
+<text x="500" y="315" font-size="14" fill="#25875a">Adobe Q1 净利 +28%，资本支出仅 +5%</text>
+<text x="500" y="345" font-size="14" fill="#25875a">估值合理，几乎不需借债</text>
+<rect x="500" y="380" width="310" height="34" rx="6" fill="#e6f5ee"/>
+<text x="655" y="403" text-anchor="middle" font-size="15" font-weight="700" fill="#25875a">策略：重点关注，穿越周期</text>
+</svg>
