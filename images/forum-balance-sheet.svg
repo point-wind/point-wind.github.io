@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">张晓晶：三重资产负债表再平衡</text>
+<text x="450" y="80" text-anchor="middle" font-size="14" fill="#666">国际失衡与国内失衡是镜像关系，解开国内症结是关键</text>
+<g>
+<rect x="50" y="115" width="255" height="330" rx="10" fill="#fff" stroke="#5b8def" stroke-width="2"/>
+<text x="177" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#2c5fbf">① 中央 ↔ 地方</text>
+<text x="72" y="192" font-size="14" fill="#333">问题：地方没钱、负重前行</text>
+<text x="72" y="218" font-size="13" fill="#666">本该中央做的事让地方做，</text>
+<text x="72" y="240" font-size="13" fill="#666">欠的钱却还不上</text>
+<text x="72" y="272" font-size="13" fill="#666">隐性债务是红线不能碰，</text>
+<text x="72" y="294" font-size="13" fill="#666">只能"换新马甲"</text>
+<rect x="72" y="320" width="211" height="100" rx="6" fill="#eef3fb"/>
+<text x="84" y="346" font-size="13" font-weight="700" fill="#2c5fbf">药方</text>
+<text x="84" y="370" font-size="13" fill="#333">中央多发债 cover 地方债</text>
+<text x="84" y="394" font-size="13" fill="#333">一般债多些，专项债少些</text>
+<text x="84" y="414" font-size="12" fill="#888">→ 降风险、激发地方活力</text>
+</g>
+<g>
+<rect x="322" y="115" width="255" height="330" rx="10" fill="#fff" stroke="#3aa574" stroke-width="2"/>
+<text x="449" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#25875a">② 公共 ↔ 私人</text>
+<text x="344" y="192" font-size="14" fill="#333">问题：财富过度沉淀在公共部门</text>
+<text x="344" y="218" font-size="13" fill="#666">公共部门净财富占社会财富</text>
+<text x="344" y="240" font-size="13" fill="#666">30%–40%（英美约为负）</text>
+<text x="344" y="272" font-size="13" fill="#666">根源：没消费，剩下的都</text>
+<text x="344" y="294" font-size="13" fill="#666">积累成了财富</text>
+<rect x="344" y="320" width="211" height="100" rx="6" fill="#e6f5ee"/>
+<text x="356" y="346" font-size="13" font-weight="700" fill="#25875a">药方</text>
+<text x="356" y="370" font-size="13" fill="#333">公共财富向居民适度转移</text>
+<text x="356" y="394" font-size="13" fill="#333">从流量思维→存量思维</text>
+<text x="356" y="414" font-size="12" fill="#888">→ 靠收入和财富提升支撑消费</text>
+</g>
+<g>
+<rect x="594" y="115" width="255" height="330" rx="10" fill="#fff" stroke="#e08040" stroke-width="2"/>
+<text x="721" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#c06020">③ 国企 ↔ 民企</text>
+<text x="616" y="192" font-size="14" fill="#333">问题：信贷资源错配</text>
+<text x="616" y="218" font-size="13" fill="#666">70%+ 的债务给到国企，</text>
+<text x="616" y="240" font-size="13" fill="#666">民企不到 30%</text>
+<text x="616" y="272" font-size="13" fill="#666">民企资产负债表明显收缩，</text>
+<text x="616" y="294" font-size="13" fill="#666">国企相对扩张</text>
+<rect x="616" y="320" width="211" height="100" rx="6" fill="#fdf0e6"/>
+<text x="628" y="346" font-size="13" font-weight="700" fill="#c06020">药方</text>
+<text x="628" y="370" font-size="13" fill="#333">金融资源支持有效率的企业</text>
+<text x="628" y="394" font-size="13" fill="#333">支持高科技、创新企业</text>
+<text x="628" y="414" font-size="12" fill="#888">→ 激发民间投资（更内生）</text>
+</g>
+</svg>

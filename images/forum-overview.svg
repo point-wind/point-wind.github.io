@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">2026 清华五道口首席经济学家论坛</text>
+<text x="450" y="82" text-anchor="middle" font-size="15" fill="#555">主题：2026 中国与世界经济回顾和展望——全球再平衡与国际货币体系重构</text>
+<text x="450" y="108" text-anchor="middle" font-size="13" fill="#888">第六届 · 2026 年 9 月 19 日 · 清华大学</text>
+<g font-size="15" fill="#333">
+<rect x="60" y="140" width="380" height="150" rx="10" fill="#fff" stroke="#5b8def" stroke-width="2"/>
+<text x="80" y="172" font-size="17" font-weight="700" fill="#2c5fbf">圆桌一 · 宏观政策与全球再平衡</text>
+<text x="80" y="202" font-size="13" fill="#666">主持：鞠建东</text>
+<text x="80" y="228" font-size="13" fill="#666">林毅夫 · 余永定 · 姚洋 · 李迅雷</text>
+<text x="80" y="262" font-size="12" fill="#999">焦点：失衡成因、海外发债之争、地方债置换</text>
+
+<rect x="460" y="140" width="380" height="150" rx="10" fill="#fff" stroke="#3aa574" stroke-width="2"/>
+<text x="480" y="172" font-size="17" font-weight="700" fill="#25875a">圆桌二 · 中国经济与全球再平衡</text>
+<text x="480" y="202" font-size="13" fill="#666">主持：张斌</text>
+<text x="480" y="228" font-size="13" fill="#666">刘元春 · 陆挺 · 邢自强 · 汪涛</text>
+<text x="480" y="262" font-size="12" fill="#999">焦点：供强需弱、K型分化、房地产化债</text>
+
+<rect x="60" y="310" width="380" height="150" rx="10" fill="#fff" stroke="#9060d0" stroke-width="2"/>
+<text x="80" y="342" font-size="17" font-weight="700" fill="#7040b0">圆桌三 · 国际货币体系重构</text>
+<text x="80" y="372" font-size="13" fill="#666">主持：钱军</text>
+<text x="80" y="398" font-size="13" fill="#666">朱民 · 缪延亮 · 朱海斌 · 管涛</text>
+<text x="80" y="432" font-size="12" fill="#999">焦点：美元双锚弱化、数字货币、黄金窗口期</text>
+
+<rect x="460" y="310" width="380" height="150" rx="10" fill="#fff" stroke="#e08040" stroke-width="2"/>
+<text x="480" y="342" font-size="17" font-weight="700" fill="#c06020">圆桌四 · 国内再平衡与全球再平衡</text>
+<text x="480" y="372" font-size="13" fill="#666">主持：施康</text>
+<text x="480" y="398" font-size="13" fill="#666">黄益平 · 张晓晶 · 伍戈</text>
+<text x="480" y="432" font-size="12" fill="#999">焦点：资产负债表再平衡、为货币发声</text>
+</g>
+</svg>

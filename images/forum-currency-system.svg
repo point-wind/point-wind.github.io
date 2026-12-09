@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">朱民：世界货币体系的失衡与三维竞争</text>
+<text x="450" y="78" text-anchor="middle" font-size="14" fill="#666">货币 · 数字货币 · 智能支付，三者是一回事</text>
+<g font-size="14" fill="#333">
+<rect x="50" y="105" width="245" height="180" rx="10" fill="#fff" stroke="#e05252" stroke-width="2"/>
+<text x="172" y="138" text-anchor="middle" font-size="17" font-weight="700" fill="#c13030">美元：从霸权到神话</text>
+<text x="68" y="168" font-size="13" fill="#666">实体经济撑不起美元地位：</text>
+<text x="68" y="192" font-size="13" fill="#666">GDP 占 26.5%，美元占 57.7%</text>
+<text x="68" y="222" font-size="13" fill="#666">两个锚在弱化：</text>
+<text x="68" y="244" font-size="13" fill="#666">国家信用锚 + 市场需求锚</text>
+<text x="68" y="268" font-size="12" fill="#999">央行持黄金首超美债</text>
+
+<rect x="305" y="105" width="245" height="180" rx="10" fill="#fff" stroke="#8fb8f0" stroke-width="2"/>
+<text x="427" y="138" text-anchor="middle" font-size="17" font-weight="700" fill="#2c5fbf">欧元：挣扎的货币</text>
+<text x="323" y="168" font-size="13" fill="#666">储备、贸易计价、外汇交易</text>
+<text x="323" y="192" font-size="13" fill="#666">比重全面下跌</text>
+<text x="323" y="222" font-size="13" fill="#666">四大缺陷：制度、财政、</text>
+<text x="323" y="244" font-size="13" fill="#666">金融市场、经贸竞争力</text>
+<text x="323" y="268" font-size="12" fill="#999">定价锚比例低于当年的德国马克</text>
+
+<rect x="560" y="105" width="290" height="180" rx="10" fill="#fff" stroke="#3aa574" stroke-width="2"/>
+<text x="705" y="138" text-anchor="middle" font-size="17" font-weight="700" fill="#25875a">人民币：跟不上实体的地位</text>
+<text x="578" y="168" font-size="13" fill="#666">GDP 占全球 16.5%，制造业第一</text>
+<text x="578" y="192" font-size="13" fill="#666">人民币占储备仅 2.17%</text>
+<text x="578" y="222" font-size="13" fill="#666">"货币远远跟不上实体经济</text>
+<text x="578" y="244" font-size="13" fill="#666">的全球地位，也是失衡"</text>
+<text x="578" y="268" font-size="12" fill="#999">金融强国第一条：强大的货币</text>
+</g>
+<rect x="50" y="310" width="800" height="160" rx="10" fill="#eef3fb" stroke="#5b8def"/>
+<text x="70" y="342" font-size="17" font-weight="700" fill="#2c5fbf">数字货币竞争：三条不同的路</text>
+<text x="70" y="372" font-size="14" fill="#333">美国：美元稳定币（USDT/USDC）——去中心化、市场主导，已是全球第 11 大美债持有者</text>
+<text x="70" y="400" font-size="14" fill="#333">中国：eCNY——中心化、央行主导、可付息、直接进入商业银行资产负债表（M1/M2 模式）</text>
+<text x="70" y="428" font-size="14" fill="#333">欧洲：CBDC + 欧元稳定币，计划 2029 年实现 —— "It's too late, right?"</text>
+<text x="70" y="456" font-size="13" fill="#666">智能支付新规则：Know your customer → Know your agent（了解你的智能体）</text>
+</svg>
