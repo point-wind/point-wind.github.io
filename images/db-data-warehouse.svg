@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="760" height="410" fill="#ffffff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="600" fill="#1a1a1a">数据仓库四层结构</text>
+
+  <rect x="140" y="60" width="480" height="56" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.4"/>
+  <text x="380" y="82" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#0C447C">数据源</text>
+  <text x="380" y="103" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#185FA5">整个系统的数据源泉</text>
+
+  <path d="M380 118 L380 138" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="440" y="133" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">ETL：抽取 → 转换 → 加载</text>
+
+  <rect x="140" y="142" width="480" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.4"/>
+  <text x="380" y="164" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#085041">数据的存储与管理</text>
+  <text x="380" y="185" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#0F6E56">数据仓库系统的核心</text>
+
+  <path d="M380 200 L380 220" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="140" y="224" width="480" height="56" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.4"/>
+  <text x="380" y="246" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#26215C">OLAP 服务器</text>
+  <text x="380" y="267" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#534AB7">按多维模型组织，支持切片 / 切块 / 下钻 / 上卷 / 旋转</text>
+
+  <path d="M380 282 L380 302" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="140" y="306" width="480" height="56" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.4"/>
+  <text x="380" y="328" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#633806">前端工具</text>
+  <text x="380" y="349" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#854F0B">报表 / 查询 / 数据分析 / 数据挖掘 / 数据集市应用开发</text>
+
+  <text x="380" y="390" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#5F5E5A">四个特征：面向主题、集成、非易失、随时间变化 —— 用于支持管理决策</text>
+</svg>
