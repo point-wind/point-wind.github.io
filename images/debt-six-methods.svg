@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">化债的六种方式</text>
+<text x="450" y="78" text-anchor="middle" font-size="14" fill="#666">不是一刀切，针对不同的问题用不同的手段</text>
+<g font-size="14" fill="#333">
+<rect x="50" y="105" width="255" height="110" rx="10" fill="#fff" stroke="#e05252" stroke-width="2"/>
+<text x="68" y="135" font-size="16" font-weight="700" fill="#c13030">1 · 直接违约不还</text>
+<text x="68" y="162" font-size="13" fill="#666">主体轻装上阵，但易引发</text>
+<text x="68" y="185" font-size="13" fill="#666">全社会债务重组与金融危机</text>
+
+<rect x="322" y="105" width="255" height="110" rx="10" fill="#fff" stroke="#f0a030" stroke-width="2"/>
+<text x="340" y="135" font-size="16" font-weight="700" fill="#c07a10">2 · 大幅削减政府支出</text>
+<text x="340" y="162" font-size="13" fill="#666">理论可行，但削减民生</text>
+<text x="340" y="185" font-size="13" fill="#666">会进一步造成需求不足</text>
+
+<rect x="594" y="105" width="255" height="110" rx="10" fill="#fff" stroke="#f0a030" stroke-width="2"/>
+<text x="612" y="135" font-size="16" font-weight="700" fill="#c07a10">3 · 大幅增加税收</text>
+<text x="612" y="162" font-size="13" fill="#666">需财税体制改革配合</text>
+<text x="612" y="185" font-size="13" fill="#666">目前推进难度较大</text>
+
+<rect x="50" y="235" width="255" height="110" rx="10" fill="#fff" stroke="#5b8def" stroke-width="2"/>
+<text x="68" y="265" font-size="16" font-weight="700" fill="#2c5fbf">4 · 财政赤字化</text>
+<text x="68" y="292" font-size="13" fill="#666">债务置换，转中央政府债务</text>
+<text x="68" y="315" font-size="13" fill="#666">再以发行货币化解</text>
+
+<rect x="322" y="235" width="255" height="110" rx="10" fill="#fff" stroke="#5b8def" stroke-width="2"/>
+<text x="340" y="265" font-size="16" font-weight="700" fill="#2c5fbf">5 · 盘活存量国有资产</text>
+<text x="340" y="292" font-size="13" fill="#666">三资三化：资源资产化、</text>
+<text x="340" y="315" font-size="13" fill="#666">资产证券化、资金杠杆化</text>
+
+<rect x="594" y="235" width="255" height="110" rx="10" fill="#fff" stroke="#3aa574" stroke-width="2"/>
+<text x="612" y="265" font-size="16" font-weight="700" fill="#25875a">6 · 创新推动产业升级</text>
+<text x="612" y="292" font-size="13" fill="#666">以名义增长、资产端实打实</text>
+<text x="612" y="315" font-size="13" fill="#666">的增加抵消债务问题</text>
+</g>
+<rect x="50" y="370" width="799" height="100" rx="10" fill="#e6f5ee" stroke="#3aa574"/>
+<text x="72" y="405" font-size="17" font-weight="700" fill="#25875a">现实选择：以增量对抗存量</text>
+<text x="72" y="435" font-size="14" fill="#333">国家大力发展新质生产力，更倾向于寻找新的增量来对抗过去的债务——新质生产力本质上是一场国家级化债工程。</text>
+<text x="72" y="458" font-size="13" fill="#666">锐评提示：「三资三化」被指本质是拿有限资产多融资，仍是融资思路。</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">房地产收储：一笔流动资金盘活三角债</text>
+<text x="450" y="78" text-anchor="middle" font-size="14" fill="#666">城投收购市中心老破小，改造后以市场价加补贴出租给低收入人群</text>
+<g>
+<rect x="50" y="115" width="230" height="150" rx="10" fill="#fff" stroke="#5b8def" stroke-width="2"/>
+<text x="165" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#2c5fbf">资金来源</text>
+<text x="70" y="182" font-size="13" fill="#333">中央专项收储基金（原视频设想）</text>
+<text x="70" y="207" font-size="13" fill="#333">地方债作资本金 + 银行贷款</text>
+<text x="70" y="232" font-size="13" fill="#c13030">利率低至租售比以下（约 1.6%）</text>
+<text x="70" y="255" font-size="12" fill="#999">央行贴息前两年或三年</text>
+
+<rect x="335" y="115" width="230" height="150" rx="10" fill="#fff" stroke="#3aa574" stroke-width="2"/>
+<text x="450" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#25875a">城投运作</text>
+<text x="355" y="182" font-size="13" fill="#333">收购二手房 → 统一装修</text>
+<text x="355" y="207" font-size="13" fill="#333">→ 出租给低收入人群</text>
+<text x="355" y="232" font-size="13" fill="#25875a">利息 &lt; 租售比</text>
+<text x="355" y="255" font-size="12" fill="#999">城投成为现金流为正的企业</text>
+
+<rect x="620" y="115" width="230" height="150" rx="10" fill="#fff" stroke="#9060d0" stroke-width="2"/>
+<text x="735" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#7040b0">三方共赢</text>
+<text x="640" y="182" font-size="13" fill="#333">年轻人生活成本降低</text>
+<text x="640" y="207" font-size="13" fill="#333">→ 可支配收入用于消费</text>
+<text x="640" y="232" font-size="13" fill="#333">房地产库存去化</text>
+<text x="640" y="255" font-size="12" fill="#999">城投重获资产与商业模式</text>
+</g>
+<text x="165" y="292" text-anchor="middle" font-size="26" fill="#bbb">↓</text>
+<text x="450" y="292" text-anchor="middle" font-size="26" fill="#bbb">↓</text>
+<text x="735" y="292" text-anchor="middle" font-size="26" fill="#bbb">↓</text>
+<rect x="50" y="310" width="799" height="80" rx="10" fill="#eef3fb" stroke="#5b8def"/>
+<text x="450" y="342" text-anchor="middle" font-size="17" font-weight="700" fill="#2c5fbf">三角债的本质：缺少一笔新增流动资金</text>
+<text x="450" y="372" text-anchor="middle" font-size="14" fill="#333">资金一旦循环起来，就不再是债，而是现金流</text>
+<rect x="50" y="410" width="799" height="65" rx="10" fill="#fdf0e6" stroke="#e08040"/>
+<text x="72" y="438" font-size="15" font-weight="700" fill="#c06020">锐评补充</text>
+<text x="72" y="462" font-size="13" fill="#333">上海盯老破小（跌不动 + 拆迁货币化安置）可复制性存疑；中央专项收储基金一直未落地，现实靠地方债 + 低息银行贷款</text>
+</svg>

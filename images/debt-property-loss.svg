@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">四五年跌去一整年的 GDP：121.92 万亿财富减值</text>
+<text x="450" y="78" text-anchor="middle" font-size="14" fill="#666">测算口径：2021 年末 9.14 亿城镇人口 × 39.8 ㎡/人 = 363.8 亿㎡ × 10565 元/㎡ ≈ 384.3 万亿</text>
+<g font-size="15" fill="#333">
+<rect x="50" y="105" width="255" height="185" rx="10" fill="#fff" stroke="#5b8def" stroke-width="2"/>
+<text x="177" y="138" text-anchor="middle" font-size="17" font-weight="700" fill="#2c5fbf">一线城市</text>
+<text x="177" y="168" text-anchor="middle" font-size="13" fill="#888">面积占比 7% · 市值占比 26%</text>
+<text x="177" y="205" text-anchor="middle" font-size="24" font-weight="700" fill="#2c5fbf">-13.86%</text>
+<text x="177" y="235" text-anchor="middle" font-size="13" fill="#666">跌幅最小，贡献损失 18.76%</text>
+<text x="177" y="265" text-anchor="middle" font-size="12" fill="#999">价格足够低总能卖出</text>
+
+<rect x="322" y="105" width="255" height="185" rx="10" fill="#fff" stroke="#3aa574" stroke-width="2"/>
+<text x="449" y="138" text-anchor="middle" font-size="17" font-weight="700" fill="#25875a">二线城市</text>
+<text x="449" y="168" text-anchor="middle" font-size="13" fill="#888">面积占比 22% · 市值占比 34%</text>
+<text x="449" y="205" text-anchor="middle" font-size="24" font-weight="700" fill="#25875a">-24.23%</text>
+<text x="449" y="235" text-anchor="middle" font-size="13" fill="#666">跌幅最大，贡献损失 28.79%</text>
+<text x="449" y="265" text-anchor="middle" font-size="12" fill="#999">名义减值幅度最深</text>
+
+<rect x="594" y="105" width="255" height="185" rx="10" fill="#fff" stroke="#e05252" stroke-width="2"/>
+<text x="721" y="138" text-anchor="middle" font-size="17" font-weight="700" fill="#c13030">三四线城市</text>
+<text x="721" y="168" text-anchor="middle" font-size="13" fill="#888">面积占比 71% · 市值占比 40%</text>
+<text x="721" y="205" text-anchor="middle" font-size="24" font-weight="700" fill="#c13030">-21.86%</text>
+<text x="721" y="235" text-anchor="middle" font-size="13" fill="#666">63.95 万亿减值，占一半以上</text>
+<text x="721" y="265" text-anchor="middle" font-size="12" fill="#999">有价无市的流动性陷阱</text>
+</g>
+<rect x="50" y="315" width="799" height="155" rx="10" fill="#eef3fb" stroke="#5b8def"/>
+<text x="72" y="350" font-size="19" font-weight="700" fill="#2c5fbf">121.92 万亿 ≈ 2023 年全年 GDP（129 万亿）</text>
+<text x="72" y="382" font-size="14" fill="#333">财富效应系数取 3%：每 1 元房产账面缩水 → 家庭每年少消费 3 分钱</text>
+<text x="72" y="410" font-size="14" fill="#333">121.92 万亿 × 0.03 ÷ 5 年 = 每年少消费 7300 亿元</text>
+<text x="72" y="440" font-size="14" fill="#c13030">7300 亿 ≈ 2025 年全国社零总额的 1.5%–1.6%，构成通缩消费缺口</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="900" height="500" fill="#f7f8fa"/>
+<text x="450" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">需求端三步走：不是并列，是前后衔接</text>
+<text x="450" y="78" text-anchor="middle" font-size="14" fill="#666">不重回房地产刺激前提下，修补每年 7300 亿的消费缺口</text>
+<g>
+<rect x="45" y="110" width="255" height="300" rx="10" fill="#fff" stroke="#e05252" stroke-width="2"/>
+<circle cx="90" cy="150" r="20" fill="#e05252"/>
+<text x="90" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">1</text>
+<text x="172" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#c13030">稳定房价</text>
+<text x="65" y="205" font-size="14" fill="#333">房地产仍占居民财富</text>
+<text x="65" y="230" font-size="14" fill="#333">结构的重要位置</text>
+<text x="65" y="265" font-size="13" fill="#666">房价持续下跌 → 居民</text>
+<text x="65" y="288" font-size="13" fill="#666">增储蓄、压支出 →</text>
+<text x="65" y="311" font-size="13" fill="#666">政策传导效率下降</text>
+<rect x="65" y="335" width="215" height="55" rx="6" fill="#fdeaea"/>
+<text x="172" y="360" text-anchor="middle" font-size="14" font-weight="700" fill="#c13030">稳的是预期与信心</text>
+<text x="172" y="381" text-anchor="middle" font-size="12" fill="#666">不是重新推高房价</text>
+
+<rect x="322" y="110" width="255" height="300" rx="10" fill="#fff" stroke="#f0a030" stroke-width="2"/>
+<circle cx="367" cy="150" r="20" fill="#f0a030"/>
+<text x="367" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">2</text>
+<text x="449" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#c07a10">投资于人</text>
+<text x="342" y="205" font-size="14" fill="#333">教育、医疗、养老</text>
+<text x="342" y="230" font-size="14" fill="#333">等领域增加公共投入</text>
+<text x="342" y="265" font-size="13" fill="#666">降低未来支出不确定性</text>
+<text x="342" y="288" font-size="13" fill="#666">减轻预防性储蓄动机</text>
+<text x="342" y="311" font-size="13" fill="#666">修复居民部门需求</text>
+<rect x="342" y="335" width="215" height="55" rx="6" fill="#fdf0e6"/>
+<text x="449" y="360" text-anchor="middle" font-size="14" font-weight="700" fill="#c06020">对冲负面财富效应</text>
+<text x="449" y="381" text-anchor="middle" font-size="12" fill="#666">更现实、更可持续</text>
+
+<rect x="599" y="110" width="255" height="300" rx="10" fill="#fff" stroke="#3aa574" stroke-width="2"/>
+<circle cx="644" cy="150" r="20" fill="#3aa574"/>
+<text x="644" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">3</text>
+<text x="726" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#25875a">发展新产业</text>
+<text x="619" y="205" font-size="14" fill="#333">定价主体从房地产</text>
+<text x="619" y="230" font-size="14" fill="#333">逐步转向科技行业</text>
+<text x="619" y="265" font-size="13" fill="#666">资本市场：新估值主线</text>
+<text x="619" y="288" font-size="13" fill="#666">实体经济：研发、设备更新</text>
+<text x="619" y="311" font-size="13" fill="#666">→ 生产率与中长期增长</text>
+<rect x="619" y="335" width="215" height="55" rx="6" fill="#e6f5ee"/>
+<text x="726" y="360" text-anchor="middle" font-size="14" font-weight="700" fill="#25875a">锚定中长期预期</text>
+<text x="726" y="381" text-anchor="middle" font-size="12" fill="#666">优化资本配置方向</text>
+</g>
+<text x="450" y="445" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">三者共同作用，打破「财富缩水 → 消费收缩 → 预期转弱」的循环</text>
+<text x="450" y="475" text-anchor="middle" font-size="13" fill="#888">锐评补充：稳定房价是第一步；消费补贴乘数约 3 倍，给乡村老人发钱的边际消费倾向最高（0.8–0.9）</text>
+</svg>
