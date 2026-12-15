@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xn--6qqv7i14ofosyrb.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="系统架构设计师计算机网络知识点梳理：网络功能与分类、OSI七层与TCP&#x2F;IP、局域网广域网、交换与路由技术、通信方式、IP地址与子网划分、IPv6、RAID与网络存储，附典型真题。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="软考架构师 Day04 - 计算机网络">
+<meta property="og:url" content="https://你的用户名.github.io/2026/12/15/20261215_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_5_%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/index.html">
+<meta property="og:site_name" content="pointwind">
+<meta property="og:description" content="系统架构设计师计算机网络知识点梳理：网络功能与分类、OSI七层与TCP&#x2F;IP、局域网广域网、交换与路由技术、通信方式、IP地址与子网划分、IPv6、RAID与网络存储，附典型真题。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/net-osi-layers.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/net-tcpip-suite.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/net-switching.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/net-ip-subnet.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/net-raid-levels.svg">
+<meta property="og:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/net-storage-arch.svg">
+<meta property="article:published_time" content="2026-12-15T11:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T11:40:00.000Z">
+<meta property="article:author" content="hbf">
+<meta property="article:tag" content="学习笔记">
+<meta property="article:tag" content="系统架构设计师">
+<meta property="article:tag" content="计算机网络">
+<meta property="article:tag" content="软考">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://xn--6qqv7i14ofosyrb.github.io/images/net-osi-layers.svg">
+
+
+<link rel="canonical" href="https://你的用户名.github.io/2026/12/15/20261215_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_5_%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://你的用户名.github.io/2026/12/15/20261215_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_5_%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/","path":"2026/12/15/20261215_软考架构师_5_计算机网络/","title":"软考架构师 Day04 - 计算机网络"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>软考架构师 Day04 - 计算机网络 | pointwind</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">pointwind</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、复盘、别再踩同一个坑</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-archives"><a href="/archives" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-categories"><a href="/categories" rel="section"><i class="fa fa-folder fa-fw"></i>分类</a></li><li class="menu-item menu-item-tags"><a href="/tags" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-about"><a href="/about" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88-Day04-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C"><span class="nav-number">1.</span> <span class="nav-text">软考架构师 Day04 - 计算机网络</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%BD%91%E7%BB%9C%E5%8A%9F%E8%83%BD%E4%B8%8E%E5%88%86%E7%B1%BB"><span class="nav-number">1.1.</span> <span class="nav-text">一、网络功能与分类</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%9A%E4%B9%89%E4%B8%8E%E5%9B%9B%E4%B8%AA%E6%8A%80%E6%9C%AF%E6%96%B9%E5%90%91"><span class="nav-number">1.1.1.</span> <span class="nav-text">1. 定义与四个技术方向</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%80%A7%E8%83%BD%E6%8C%87%E6%A0%87%E4%B8%8E%E9%9D%9E%E6%80%A7%E8%83%BD%E6%8C%87%E6%A0%87"><span class="nav-number">1.1.2.</span> <span class="nav-text">2. 性能指标与非性能指标</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E4%BF%A1%E9%81%93%E4%B8%8E%E4%BF%A1%E6%81%AF%E4%BC%A0%E8%BE%93"><span class="nav-number">1.1.3.</span> <span class="nav-text">3. 信道与信息传输</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E4%B8%A4%E4%B8%AA%E5%85%B3%E9%94%AE%E5%AE%9A%E7%90%86%EF%BC%88%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9%EF%BC%89"><span class="nav-number">1.1.4.</span> <span class="nav-text">4. 两个关键定理（高频考点）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E4%BF%A1%E5%8F%B7%E5%A4%84%E7%90%86%E4%B8%8E%E5%A4%8D%E7%94%A8%E6%8A%80%E6%9C%AF"><span class="nav-number">1.1.5.</span> <span class="nav-text">5. 信号处理与复用技术</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-5G-%E7%9A%84%E5%85%AB%E4%B8%AA%E7%89%B9%E5%BE%81"><span class="nav-number">1.1.6.</span> <span class="nav-text">6. 5G 的八个特征</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-%E7%BD%91%E7%BB%9C%E6%8C%89%E8%8C%83%E5%9B%B4%E5%88%86%E7%B1%BB"><span class="nav-number">1.1.7.</span> <span class="nav-text">7. 网络按范围分类</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%B1%80%E5%9F%9F%E7%BD%91%E4%B8%8E%E5%B9%BF%E5%9F%9F%E7%BD%91"><span class="nav-number">1.2.</span> <span class="nav-text">二、局域网与广域网</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%B1%80%E5%9F%9F%E7%BD%91%E6%8B%93%E6%89%91%E7%BB%93%E6%9E%84"><span class="nav-number">1.2.1.</span> <span class="nav-text">1. 局域网拓扑结构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%B8%8E-WLAN"><span class="nav-number">1.2.2.</span> <span class="nav-text">2. 以太网与 WLAN</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%B9%BF%E5%9F%9F%E7%BD%91%E6%8A%80%E6%9C%AF"><span class="nav-number">1.2.3.</span> <span class="nav-text">3. 广域网技术</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%9F%8E%E5%9F%9F%E7%BD%91%E4%B8%8E-5G-%E7%BD%91%E7%BB%9C"><span class="nav-number">1.2.4.</span> <span class="nav-text">4. 城域网与 5G 网络</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81OSI-%E4%B8%83%E5%B1%82%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.3.</span> <span class="nav-text">三、OSI 七层模型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81TCP-IP-%E5%8D%8F%E8%AE%AE%E6%97%8F"><span class="nav-number">1.4.</span> <span class="nav-text">四、TCP&#x2F;IP 协议族</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE"><span class="nav-number">1.4.1.</span> <span class="nav-text">1. 网络层协议</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%BC%A0%E8%BE%93%E5%B1%82%E5%8D%8F%E8%AE%AE"><span class="nav-number">1.4.2.</span> <span class="nav-text">2. 传输层协议</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%BA%94%E7%94%A8%E5%B1%82%E5%8D%8F%E8%AE%AE"><span class="nav-number">1.4.3.</span> <span class="nav-text">3. 应用层协议</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%BA%A4%E6%8D%A2%E6%8A%80%E6%9C%AF%E4%B8%8E%E8%B7%AF%E7%94%B1%E6%8A%80%E6%9C%AF"><span class="nav-number">1.5.</span> <span class="nav-text">五、交换技术与路由技术</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%BA%A4%E6%8D%A2%E6%9C%BA%E5%8A%9F%E8%83%BD"><span class="nav-number">1.5.1.</span> <span class="nav-text">1. 交换机功能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%B7%AF%E7%94%B1%E5%99%A8%E5%8A%9F%E8%83%BD"><span class="nav-number">1.5.2.</span> <span class="nav-text">2. 路由器功能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E4%B8%89%E7%A7%8D%E4%BA%A4%E6%8D%A2%E6%96%B9%E5%BC%8F"><span class="nav-number">1.5.3.</span> <span class="nav-text">3. 三种交换方式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E9%80%9A%E4%BF%A1%E6%96%B9%E5%BC%8F%E4%B8%8E%E5%90%8C%E6%AD%A5%E6%96%B9%E5%BC%8F"><span class="nav-number">1.5.4.</span> <span class="nav-text">4. 通信方式与同步方式</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E7%BD%91%E7%BB%9C%E5%B7%A5%E7%A8%8B"><span class="nav-number">1.6.</span> <span class="nav-text">六、网络工程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81IP-%E5%9C%B0%E5%9D%80"><span class="nav-number">1.7.</span> <span class="nav-text">七、IP 地址</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E8%A1%A8%E7%A4%BA%E4%B8%8E%E5%88%86%E7%B1%BB"><span class="nav-number">1.7.1.</span> <span class="nav-text">1. 表示与分类</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%85%AC%E6%9C%89%E5%9C%B0%E5%9D%80%E4%B8%8E%E7%A7%81%E6%9C%89%E5%9C%B0%E5%9D%80"><span class="nav-number">1.7.2.</span> <span class="nav-text">2. 公有地址与私有地址</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86%E4%B8%8E%E8%B6%85%E7%BD%91"><span class="nav-number">1.7.3.</span> <span class="nav-text">3. 子网划分与超网</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81IPv6"><span class="nav-number">1.8.</span> <span class="nav-text">八、IPv6</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E7%A3%81%E7%9B%98%E5%86%97%E4%BD%99%E9%98%B5%E5%88%97%EF%BC%88RAID%EF%BC%89"><span class="nav-number">1.9.</span> <span class="nav-text">九、磁盘冗余阵列（RAID）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E3%80%81%E7%BD%91%E7%BB%9C%E5%AD%98%E5%82%A8%E6%8A%80%E6%9C%AF"><span class="nav-number">1.10.</span> <span class="nav-text">十、网络存储技术</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-DAS%EF%BC%88%E7%9B%B4%E6%8E%A5%E9%99%84%E5%8A%A0%E5%AD%98%E5%82%A8%EF%BC%89"><span class="nav-number">1.10.1.</span> <span class="nav-text">1. DAS（直接附加存储）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-NAS%EF%BC%88%E7%BD%91%E7%BB%9C%E9%99%84%E5%8A%A0%E5%AD%98%E5%82%A8%EF%BC%89"><span class="nav-number">1.10.2.</span> <span class="nav-text">2. NAS（网络附加存储）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-SAN%EF%BC%88%E5%AD%98%E5%82%A8%E5%8C%BA%E5%9F%9F%E7%BD%91%EF%BC%89"><span class="nav-number">1.10.3.</span> <span class="nav-text">3. SAN（存储区域网）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E5%85%B8%E5%9E%8B%E7%9C%9F%E9%A2%98"><span class="nav-number">1.11.</span> <span class="nav-text">十一、典型真题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93"><span class="nav-number">1.12.</span> <span class="nav-text">小结</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">hbf</p>
+  <div class="site-description" itemprop="description">大数据 / AI / 读书 / 日记</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives">
+          <span class="site-state-item-count">17</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories">
+        <span class="site-state-item-count">6</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags">
+        <span class="site-state-item-count">34</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://你的用户名.github.io/2026/12/15/20261215_%E8%BD%AF%E8%80%83%E6%9E%B6%E6%9E%84%E5%B8%88_5_%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="hbf">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="pointwind">
+      <meta itemprop="description" content="大数据 / AI / 读书 / 日记">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="软考架构师 Day04 - 计算机网络 | pointwind">
+      <meta itemprop="description" content="系统架构设计师计算机网络知识点梳理：网络功能与分类、OSI七层与TCP&#x2F;IP、局域网广域网、交换与路由技术、通信方式、IP地址与子网划分、IPv6、RAID与网络存储，附典型真题。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          软考架构师 Day04 - 计算机网络
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-15 19:40:00" itemprop="dateCreated datePublished" datetime="2026-12-15T19:40:00+08:00">2026-12-15</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%BD%AF%E8%80%83%E5%A4%87%E8%80%83/" itemprop="url" rel="index"><span itemprop="name">软考备考</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">系统架构设计师计算机网络知识点梳理：网络功能与分类、OSI七层与TCP/IP、局域网广域网、交换与路由技术、通信方式、IP地址与子网划分、IPv6、RAID与网络存储，附典型真题。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="软考架构师-Day04-计算机网络"><a href="#软考架构师-Day04-计算机网络" class="headerlink" title="软考架构师 Day04 - 计算机网络"></a>软考架构师 Day04 - 计算机网络</h1><blockquote>
+<p>学习日期：2026-12-15<br>专题：计算机网络<br>说明：本章节每年考 3～5 分左右，但超纲率也高（约 50%）。第二版教材改版后在 2.5 节仅补充了简单介绍性内容，未把历年真题超纲的部分纳入体系，复习时需要在教材之外适当扩展。</p>
+</blockquote>
+<p>今天继续软考架构师的备考，这一块是计算机网络。内容面广、术语多，从底层通信到 IP 编址再到存储网络，适合用结构化笔记把脉络理清楚。</p>
+<hr>
+<h2 id="一、网络功能与分类"><a href="#一、网络功能与分类" class="headerlink" title="一、网络功能与分类"></a>一、网络功能与分类</h2><h3 id="1-定义与四个技术方向"><a href="#1-定义与四个技术方向" class="headerlink" title="1. 定义与四个技术方向"></a>1. 定义与四个技术方向</h3><p>计算机网络是利用通信线路将地理上分散的、具有独立功能的计算机系统和通信设备按不同形式连接起来，并依靠网络软件及通信协议实现<strong>资源共享和信息传递</strong>的系统。</p>
+<p>计算机网络技术主要涵盖四个方面：<strong>通信技术、网络技术、组网技术、网络工程</strong>。</p>
+<h3 id="2-性能指标与非性能指标"><a href="#2-性能指标与非性能指标" class="headerlink" title="2. 性能指标与非性能指标"></a>2. 性能指标与非性能指标</h3><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>速率</td>
+<td>主机或通信设备在数字信道上传送数据的速率，单位 b&#x2F;s</td>
+</tr>
+<tr>
+<td>带宽</td>
+<td>① 信号频带宽度（Hz）；② 线路传送数据的能力，即单位时间内通过的最高数据率（b&#x2F;s）</td>
+</tr>
+<tr>
+<td>吞吐量</td>
+<td>单位时间内通过某个网络（或信道、接口）的数据量</td>
+</tr>
+<tr>
+<td>时延</td>
+<td>数据（报文、分组或比特）从一端传送到另一端所需时间，也叫延迟</td>
+</tr>
+<tr>
+<td>往返时间</td>
+<td>从发送方发出数据到收到接收方确认的总时间</td>
+</tr>
+<tr>
+<td>利用率</td>
+<td>信道利用率（有数据通过的时间占比）与网络利用率（全网的加权平均）</td>
+</tr>
+</tbody></table>
+<p><strong>非性能指标</strong>：费用、质量、标准化、可靠性、可扩展性、可升级性、易管理性和可维护性。</p>
+<h3 id="3-信道与信息传输"><a href="#3-信道与信息传输" class="headerlink" title="3. 信道与信息传输"></a>3. 信道与信息传输</h3><p><strong>信道</strong>是信息的传输通道，分物理信道和逻辑信道：</p>
+<ul>
+<li><strong>物理信道</strong>：由传输介质和设备组成，按介质分为无线信道和有线信道；</li>
+<li><strong>逻辑信道</strong>：发送端与接收端之间的一条虚拟线路，可连接或无连接，以物理信道为载体。</li>
+</ul>
+<p>信息传输是信源与信宿通过信道收发信息的过程：信源发出信息 → 发信机编码和调制为适合信道传输的信号 → 信道 → 收信机解调和译码 → 信宿。</p>
+<h3 id="4-两个关键定理（高频考点）"><a href="#4-两个关键定理（高频考点）" class="headerlink" title="4. 两个关键定理（高频考点）"></a>4. 两个关键定理（高频考点）</h3><p><strong>奈奎斯特定理（无噪声极限速率）</strong>：若信道带宽为 W，则最大码元速率 B &#x3D; 2W（Baud）。一个码元携带的信息量 n（位）与码元种类数 N 的关系为 <strong>n &#x3D; log₂N（N &#x3D; 2ⁿ）</strong>。</p>
+<blockquote>
+<p>数据速率和波特率是不同的概念，仅当码元取两个离散值时，两者数值才相等。</p>
+</blockquote>
+<p><strong>香农定理（有噪声极限速率）</strong>：信道容量 C &#x3D; W · log₂(1 + S&#x2F;N)，其中 W 为带宽，S 为信号平均功率，N 为噪声平均功率，S&#x2F;N 为信噪比。实际中 S&#x2F;N 太大，常取分贝数 dB &#x3D; 10·log₁₀(S&#x2F;N)。</p>
+<blockquote>
+<p>提升信道容量：可增大带宽、降低信噪比；或减小带宽、升高信噪比。</p>
+</blockquote>
+<h3 id="5-信号处理与复用技术"><a href="#5-信号处理与复用技术" class="headerlink" title="5. 信号处理与复用技术"></a>5. 信号处理与复用技术</h3><p><strong>发信机</strong>的处理：信源编码（模拟→数字）→ 信道编码（增加冗余信息便于检错纠错）→ 交织（打乱数据顺序，把连续错误分散）→ 脉冲成形（转换成合适波形）→ 调制（承载到高频载波）。</p>
+<p><strong>收信机</strong>做相反处理：解调 → 采样判决 → 去交织 → 信道译码 → 信源译码。</p>
+<p><strong>复用技术</strong>（一条信道同时传多路数据）：TDM 时分复用、FDM 频分复用、CDM 码分复用。<br><strong>多址技术</strong>（一条线上同时传多个用户数据）：TDMA、FDMA、CDMA。</p>
+<h3 id="6-5G-的八个特征"><a href="#6-5G-的八个特征" class="headerlink" title="6. 5G 的八个特征"></a>6. 5G 的八个特征</h3><ol>
+<li>基于 OFDM 优化的波形和多址接入</li>
+<li>可扩展的 OFDM 间隔参数配置</li>
+<li>OFDM 加窗提高多路传输效率</li>
+<li>灵活框架设计</li>
+<li>大规模 MIMO：最多 256 根天线</li>
+<li>毫米波：频率大于 24GHz 的频段（课件 OCR 为 “BAR”，据上下文应为毫米波）</li>
+<li>频谱共享</li>
+<li>先进信道编码：LDPC 和 Polar 码</li>
+</ol>
+<h3 id="7-网络按范围分类"><a href="#7-网络按范围分类" class="headerlink" title="7. 网络按范围分类"></a>7. 网络按范围分类</h3><table>
+<thead>
+<tr>
+<th>分类</th>
+<th>缩写</th>
+<th>范围</th>
+<th>传输速率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>局域网</td>
+<td>LAN</td>
+<td>约 100m（课件 OCR “100m 左右”）</td>
+<td>4Mbps ～ 1Gbps</td>
+</tr>
+<tr>
+<td>城域网</td>
+<td>MAN</td>
+<td>约 10km</td>
+<td>50Kbps ～ 100Mbps</td>
+</tr>
+<tr>
+<td>广域网</td>
+<td>WAN</td>
+<td>100km 以上</td>
+<td>9.6Kbps ～ 45Mbps</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="二、局域网与广域网"><a href="#二、局域网与广域网" class="headerlink" title="二、局域网与广域网"></a>二、局域网与广域网</h2><h3 id="1-局域网拓扑结构"><a href="#1-局域网拓扑结构" class="headerlink" title="1. 局域网拓扑结构"></a>1. 局域网拓扑结构</h3><ul>
+<li><strong>总线型</strong>：利用率低、干扰大、价格低</li>
+<li><strong>星型</strong>：交换机形成的局域网、中央单元负荷大</li>
+<li><strong>环型</strong>：流动方向固定、效率低、扩充难</li>
+<li><strong>树型</strong>：总线型的扩充、分级结构</li>
+<li><strong>分布式</strong>：任意节点连接、管理难、成本高</li>
+</ul>
+<h3 id="2-以太网与-WLAN"><a href="#2-以太网与-WLAN" class="headerlink" title="2. 以太网与 WLAN"></a>2. 以太网与 WLAN</h3><p>以太网是计算机局域网组网技术，规范 <strong>IEEE 802.3</strong> 包括：</p>
+<table>
+<thead>
+<tr>
+<th>标准</th>
+<th>名称</th>
+<th>速率</th>
+<th>传输介质</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IEEE 802.3</td>
+<td>标准以太网</td>
+<td>10 Mb&#x2F;s</td>
+<td>细同轴电缆</td>
+</tr>
+<tr>
+<td>IEEE 802.3u</td>
+<td>快速以太网</td>
+<td>100 Mb&#x2F;s</td>
+<td>双绞线&#x2F;光纤</td>
+</tr>
+<tr>
+<td>IEEE 802.3z</td>
+<td>千兆以太网</td>
+<td>1000 Mb&#x2F;s</td>
+<td>光纤&#x2F;双绞线</td>
+</tr>
+<tr>
+<td>IEEE 802.3ae</td>
+<td>万兆以太网</td>
+<td>10 Gb&#x2F;s</td>
+<td>光纤</td>
+</tr>
+</tbody></table>
+<p>以太帧结构依次是：<strong>目的 MAC 地址、源 MAC 地址、长度&#x2F;类型、数据填充、校验</strong>。帧最小 64 字节、最大 1518 字节。</p>
+<p>无线局域网 WLAN 标准为 <strong>IEEE 802.11</strong>，拓扑结构三种：点对点型（节点对等）、HUB 型（中心节点 + 外围节点）、完全分布型（理论阶段）。</p>
+<h3 id="3-广域网技术"><a href="#3-广域网技术" class="headerlink" title="3. 广域网技术"></a>3. 广域网技术</h3><p>相关技术：同步光网络 SONET（光纤数字化信息通信）、数字数据网 DDN（数字信道提供半永久性连接电路）、帧中继 FR（数据包交换）、异步传输 ATM（以信元为基础的面向连接分组交换与复用）。</p>
+<p>广域网特点：面向数据通信服务；覆盖广、无固定拓扑；由电信部门组建维护，提供有偿服务。分为<strong>公共传输网络</strong>（电路交换&#x2F;分组交换）、<strong>专用传输网络</strong>（主要是 DDN，租期内独占带宽）、<strong>无线传输网络</strong>（GSM、TD-SCDMA&#x2F;WCDMA&#x2F;CDMA2000、LTE、5G）。</p>
+<h3 id="4-城域网与-5G-网络"><a href="#4-城域网与-5G-网络" class="headerlink" title="4. 城域网与 5G 网络"></a>4. 城域网与 5G 网络</h3><p>城域网 MAN 在单个城市范围内，采用有源交换元件，时延较小，介质主要是光缆，速率 100Mb&#x2F;s 以上，标准称分布式队列双总线 DQDB（IEEE 802.6）。城域网分三层：</p>
+<ul>
+<li><strong>核心层</strong>：高带宽业务承载和传输，完成与已有网络互联互通，特征为宽带传输与高速调度</li>
+<li><strong>汇聚层</strong>：给用户业务接入点提供数据汇聚与分发，实现业务服务等级分类</li>
+<li><strong>接入层</strong>：多种接入技术进行带宽和业务分配，实现用户接入</li>
+</ul>
+<p>5G 基本特征：高速率（峰值 &gt; 20Gb&#x2F;s，约 4G 的 20 倍）、低时延（4G 的 50ms 缩减到 1ms）、海量连接（100 亿量级）、低功耗。主要特征：<strong>服务化架构、网络切片</strong>（单个物理网络上切分多个逻辑网络）。</p>
+<hr>
+<h2 id="三、OSI-七层模型"><a href="#三、OSI-七层模型" class="headerlink" title="三、OSI 七层模型"></a>三、OSI 七层模型</h2><p><img src="/images/net-osi-layers.svg" alt="OSI七层模型"></p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>功能</th>
+<th>协议</th>
+<th>设备</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>物理层</td>
+<td>透明传输比特；机械&#x2F;电气&#x2F;功能&#x2F;规程特性</td>
+<td>EIA&#x2F;TIA RS-232、RS-449、V.35、RJ-45、FDDI</td>
+<td>中继器、集线器</td>
+</tr>
+<tr>
+<td>数据链路层</td>
+<td>不可靠信道→可靠信道；成帧、差错控制、流量控制</td>
+<td>SDLC、HDLC、LAPB、PPP、STP、帧中继、IEEE 802、ATM</td>
+<td>交换机、网桥</td>
+</tr>
+<tr>
+<td>网络层</td>
+<td>路由选择、拥塞控制、顺序控制；又称通信子网层</td>
+<td>IP、ICMP、IGMP、ARP、RARP</td>
+<td>路由器</td>
+</tr>
+<tr>
+<td>传输层</td>
+<td>端-端可靠透明传输，保证顺序与完整性</td>
+<td>TCP、UDP</td>
+<td>网关</td>
+</tr>
+<tr>
+<td>会话层</td>
+<td>建立逻辑名字与物理名字联系，管理会话、同步与恢复</td>
+<td>RPC、SQL、NFS</td>
+<td>网关</td>
+</tr>
+<tr>
+<td>表示层</td>
+<td>数据转换（格式转换、压缩、加密），公共数据表示</td>
+<td>JPEG、ASCII、GIF、MPEG、DES</td>
+<td>网关</td>
+</tr>
+<tr>
+<td>应用层</td>
+<td>直接面向用户</td>
+<td>Telnet、FTP、HTTP、SMTP、POP3、DNS、DHCP</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>网络层控制着通信子网的运行，因而又称通信子网层。</p>
+</blockquote>
+<hr>
+<h2 id="四、TCP-IP-协议族"><a href="#四、TCP-IP-协议族" class="headerlink" title="四、TCP&#x2F;IP 协议族"></a>四、TCP&#x2F;IP 协议族</h2><p><img src="/images/net-tcpip-suite.svg" alt="TCP&#x2F;IP协议族"></p>
+<p><strong>网络协议三要素</strong>：语法（传输数据格式）、语义（所要完成的功能）、时序（执行操作的条件与顺序）。</p>
+<h3 id="1-网络层协议"><a href="#1-网络层协议" class="headerlink" title="1. 网络层协议"></a>1. 网络层协议</h3><ul>
+<li><strong>IP</strong>：网络层核心协议，在源地址与目的地址间传送数据报，无连接、不可靠</li>
+<li><strong>ICMP</strong>：因特网控制报文协议，在 IP 主机&#x2F;路由器间传递控制消息（网络通不通、主机是否可达、路由是否可用）</li>
+<li><strong>ARP &#x2F; RARP</strong>：ARP 将 IP 地址转换为物理地址（MAC），RARP 反向</li>
+<li><strong>IGMP</strong>：网络组管理协议，支持组播</li>
+</ul>
+<h3 id="2-传输层协议"><a href="#2-传输层协议" class="headerlink" title="2. 传输层协议"></a>2. 传输层协议</h3><ul>
+<li><strong>TCP</strong>：采用重发技术，提供可靠、面向连接、全双工的数据传输服务；适合数据量少、可靠性要求高的场合</li>
+<li><strong>UDP</strong>：不可靠、无连接，有助于提高传输速率；适合数据量大、可靠性要求不高但要求速度的场合</li>
+</ul>
+<h3 id="3-应用层协议"><a href="#3-应用层协议" class="headerlink" title="3. 应用层协议"></a>3. 应用层协议</h3><p>基于 TCP 的 FTP、HTTP 等是可靠传输；基于 UDP 的 DHCP、DNS 等是不可靠传输。</p>
+<ul>
+<li><strong>FTP</strong>：可靠文件传输；<strong>TFTP</strong>：不可靠、开销小的小文件传输</li>
+<li><strong>HTTP</strong>：超文本传输协议，SSL 加密后为 HTTPS</li>
+<li><strong>SMTP &#x2F; POP3</strong>：邮件传输，邮件报文采用 ASCII 格式</li>
+<li><strong>Telnet</strong>：远程登录；<strong>SNMP</strong>：简单网络管理协议</li>
+<li><strong>DHCP</strong>：动态主机配置，基于 UDP 和 C&#x2F;S 模型，三种分配方式：固定分配、动态分配、自动分配</li>
+<li><strong>DNS</strong>：域名解析为 IP 地址</li>
+</ul>
+<hr>
+<h2 id="五、交换技术与路由技术"><a href="#五、交换技术与路由技术" class="headerlink" title="五、交换技术与路由技术"></a>五、交换技术与路由技术</h2><h3 id="1-交换机功能"><a href="#1-交换机功能" class="headerlink" title="1. 交换机功能"></a>1. 交换机功能</h3><p>集线（大量端口部署星型拓扑）、中继（转发帧时再生不失真电信号）、桥接（端口使用相同转发过滤逻辑）、<strong>隔离冲突域</strong>（每个冲突域独立带宽，提高整体利用率）。</p>
+<p>交换机必须实现：</p>
+<ol>
+<li><strong>地址学习</strong>：根据收到帧的源 MAC 建立地址与端口映射，写入 MAC 地址表</li>
+<li><strong>数据转发</strong>：按目的 MAC 查表转发到对应端口</li>
+<li><strong>数据泛洪</strong>：目的 MAC 不在表中则向所有端口转发；广播帧和组播帧向除源端口外所有端口转发</li>
+<li><strong>链路地址更新</strong>：MAC 地址表每隔一定时间（如 300s）更新</li>
+</ol>
+<h3 id="2-路由器功能"><a href="#2-路由器功能" class="headerlink" title="2. 路由器功能"></a>2. 路由器功能</h3><ol>
+<li>异种网络互连</li>
+<li>子网协议转换（局域网&#x2F;广域网之间）</li>
+<li>数据路由（按规则从一个网络转发到另一个）</li>
+<li>速率适配（缓存与流控）</li>
+<li>隔离网络、防止广播风暴、实现防火墙</li>
+<li>报文分片与重组（超过接口 MTU 分片，到达目的地重组）</li>
+<li>备份、流量控制（主备线路切换）</li>
+</ol>
+<p>路由器工作在网络层，维护路由表（可静态配置或由动态路由协议生成）。路由协议分两类：</p>
+<ul>
+<li><strong>内部网关协议 IGP</strong>：自治系统 AS 内运行。距离矢量路由协议（小型网络）与链路状态路由协议（大型网络，如 IS-IS、OSPF）</li>
+<li><strong>外部网关协议 EGP</strong>：AS 之间。最初是 EGP，现为标准边界网关协议 <strong>BGP</strong></li>
+</ul>
+<p><img src="/images/net-switching.svg" alt="三种交换方式"></p>
+<h3 id="3-三种交换方式"><a href="#3-三种交换方式" class="headerlink" title="3. 三种交换方式"></a>3. 三种交换方式</h3><ul>
+<li><strong>电路交换</strong>：呼叫建立专用电路，面向连接、实时性高、链路利用率低，用于语音视频</li>
+<li><strong>报文交换</strong>：以报文为单位存储转发，先存储→差错校验→转发，有延时、可靠性高、面向无连接</li>
+<li><strong>分组交换</strong>：以分组为单位（长度更小、时延更低），三种方式：<ul>
+<li><strong>数据报</strong>：各分组自带地址、自由选路，无连接、不可靠，是现在主流</li>
+<li><strong>虚电路</strong>：先建立虚拟线路，分组沿线路传送，面向连接、可靠</li>
+<li><strong>信元交换</strong>：ATM 采用，固定 53B（5B 头 + 48B 数据域），本质是虚电路，面向连接、可靠</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-通信方式与同步方式"><a href="#4-通信方式与同步方式" class="headerlink" title="4. 通信方式与同步方式"></a>4. 通信方式与同步方式</h3><p><strong>通信方式</strong>：单工（只能 A→B）、半双工（双向但同一时刻只能单向）、全双工（任意时刻双向）。</p>
+<p><strong>同步方式</strong>：异步传输以字符为单位，插入起止位，资源浪费、效率低；同步传输以数据块为单位，先发同步帧、后发结束帧，效率高。</p>
+<p><strong>传输方式</strong>：串行传输只有一根数据线，1bit 挨个传送，适合低速、远距离（广域网）；并行传输多根数据线同时传多个 bit，适合高速设备（计算机内部）。</p>
+<hr>
+<h2 id="六、网络工程"><a href="#六、网络工程" class="headerlink" title="六、网络工程"></a>六、网络工程</h2><p>网络建设工程分三个环节：</p>
+<ol>
+<li><strong>网络规划</strong>：以需求为导向，兼顾技术和工程可行性。包括需求分析、可行性分析、现有网络分析（需优化升级时）</li>
+<li><strong>网络设计</strong>：在规划基础上设计解决方案。包括总体目标与原则确定、通信子网设计、设备选型、网络安全设计</li>
+<li><strong>网络实施</strong>：按设计进行采购、安装、调试、系统切换。包括工程实施计划、设备验收、安装调试、试运行与切换、用户培训</li>
+</ol>
+<hr>
+<h2 id="七、IP-地址"><a href="#七、IP-地址" class="headerlink" title="七、IP 地址"></a>七、IP 地址</h2><p><img src="/images/net-ip-subnet.svg" alt="IP地址分类与子网划分"></p>
+<h3 id="1-表示与分类"><a href="#1-表示与分类" class="headerlink" title="1. 表示与分类"></a>1. 表示与分类</h3><p>机器中存放的 IP 地址是 32 位二进制，每 8 位插入空格便于阅读，采用<strong>点分十进制</strong>表示（如 128.11.3.31）。每段 8 位，取值 0～255。</p>
+<p>逻辑上分为网络号与主机号，按网络号位数分为 A&#x2F;B&#x2F;C&#x2F;D&#x2F;E 类（A 类 1–126、B 类 128–191、C 类 192–223；240.0.0.0 保留，255.255.255.255 广播）。</p>
+<p><strong>无分类编址 CIDR</strong>：不按 A&#x2F;B&#x2F;C 类规则，格式为 IP地址&#x2F;网络号位数。例如 128.168.0.11&#x2F;20，网络号 20 位，主机号 32−20&#x3D;12 位，也可划分子网。</p>
+<h3 id="2-公有地址与私有地址"><a href="#2-公有地址与私有地址" class="headerlink" title="2. 公有地址与私有地址"></a>2. 公有地址与私有地址</h3><ul>
+<li><strong>公有地址</strong>：全网唯一，可直接访问因特网</li>
+<li><strong>私有地址</strong>：非注册地址，专供组织机构内部使用，不能直接访问因特网</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>私有地址范围</th>
+<th>网络数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>10.0.0.0 ～ 10.255.255.255</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>172.16.0.0 ～ 172.31.255.255</td>
+<td>16</td>
+</tr>
+<tr>
+<td>C</td>
+<td>192.168.0.0 ～ 192.168.255.255</td>
+<td>256</td>
+</tr>
+</tbody></table>
+<p><strong>特殊地址</strong>：网络号 0 + 主机号 0 表示本网络上的本主机；netID + 全 1 广播；127.x.x.x 用作本地软件环回测试；169.254.x.x 是 Windows DHCP 失败后自动配置的保留地址。</p>
+<h3 id="3-子网划分与超网"><a href="#3-子网划分与超网" class="headerlink" title="3. 子网划分与超网"></a>3. 子网划分与超网</h3><ul>
+<li><strong>子网划分</strong>：从主机号拿出几位作子网号，IP 地址变为「网络号 + 子网号 + 主机号」</li>
+<li><strong>子网掩码</strong>：网络号和子网号全为 1、主机号全为 0 的地址</li>
+<li><strong>主机数要 −2</strong>：主机号不能全 0（网络地址）或全 1（广播地址）；子网号可以全 0 和全 1，子网数不用减</li>
+<li><strong>超网聚合</strong>：子网划分的逆过程，网络号取出几位还给主机号，把小网合成大网</li>
+</ul>
+<hr>
+<h2 id="八、IPv6"><a href="#八、IPv6" class="headerlink" title="八、IPv6"></a>八、IPv6</h2><p>IPv6 为解决 IPv4 地址不够用而提出：</p>
+<ul>
+<li>地址长度 <strong>128 位</strong>，地址空间增大 2⁹⁶ 倍</li>
+<li>灵活的报文头部格式，用固定格式扩展头部取代 IPv4 可变长度选项字段，路由器可跳过选项不处理</li>
+<li>简化报文头部，加快转发、提高吞吐量</li>
+<li>提高安全性，身份认证和隐私权是关键特性</li>
+<li>允许协议继续演变，增加新功能</li>
+</ul>
+<p><strong>IPv4 → IPv6 过渡的三种技术</strong>：</p>
+<ol>
+<li><strong>双协议栈</strong>：主机同时运行 IPv4 和 IPv6 两套协议栈，如 IPv6 低 32 位可直接转换为 IPv4 地址</li>
+<li><strong>隧道技术</strong>：在 IPv4 网络之上建立传输 IPv6 数据报的隧道，只需加一个 IPv4 首部</li>
+<li><strong>翻译技术</strong>：用专门翻译设备（转换网关）在纯 IPv4 与纯 IPv6 网络间转换 IP 报头地址并做语义翻译</li>
+</ol>
+<hr>
+<h2 id="九、磁盘冗余阵列（RAID）"><a href="#九、磁盘冗余阵列（RAID）" class="headerlink" title="九、磁盘冗余阵列（RAID）"></a>九、磁盘冗余阵列（RAID）</h2><p><img src="/images/net-raid-levels.svg" alt="RAID级别对比"></p>
+<p>RAID 将数据分散存储在不同磁盘，可并行读取、冗余存储，提高访问速度与数据安全性。</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>特点</th>
+<th>利用率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RAID 0</td>
+<td>条带化分散存储，速度最快</td>
+<td>100%，但无冗余、无纠错</td>
+</tr>
+<tr>
+<td>RAID 1</td>
+<td>镜像，成对磁盘互为备份，可纠错</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>RAID 2</td>
+<td>条块化分布 + 海明码校验</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RAID 3</td>
+<td>奇偶校验，校验信息存单块盘</td>
+<td>可靠性低于 RAID 5</td>
+</tr>
+<tr>
+<td>RAID 5</td>
+<td>数据与奇偶校验交叉分布所有磁盘（校验总量 &#x3D; 1 块盘容量），读写指针可同时操作</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RAID 0+1</td>
+<td>两个 RAID0，坏一盘则该组失效（一半磁盘不可用）</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>RAID 1+0</td>
+<td>两个 RAID1，不允许同组两盘同时坏，安全性更高</td>
+<td>50%</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="十、网络存储技术"><a href="#十、网络存储技术" class="headerlink" title="十、网络存储技术"></a>十、网络存储技术</h2><p><img src="/images/net-storage-arch.svg" alt="网络存储技术"></p>
+<h3 id="1-DAS（直接附加存储）"><a href="#1-DAS（直接附加存储）" class="headerlink" title="1. DAS（直接附加存储）"></a>1. DAS（直接附加存储）</h3><p>存储设备通过 SCSI 接口直接连到一台服务器，本身是硬件堆砌，存储操作依赖服务器，不带任何存储操作系统。</p>
+<p><strong>缺点</strong>：传递距离、连接数量、传输速率受限；容量难以扩展升级；数据处理与传输能力降低；服务器异常会波及存储器。</p>
+<h3 id="2-NAS（网络附加存储）"><a href="#2-NAS（网络附加存储）" class="headerlink" title="2. NAS（网络附加存储）"></a>2. NAS（网络附加存储）</h3><p>通过网络接口与网络直接相连，由用户通过网络访问，有独立存储系统。类似专用文件服务器，去掉通用服务器大多数计算功能，只提供文件系统功能。以数据为中心，存储设备与服务器分离，功能上完全独立于主服务器——客户机与存储设备之间直接访问，无需文件服务器干预，响应快、传输速率高。</p>
+<p><strong>性能特点</strong>：小文件级共享存取、支持即插即用、经济解决容量不足；但难以获得满意的性能。</p>
+<h3 id="3-SAN（存储区域网）"><a href="#3-SAN（存储区域网）" class="headerlink" title="3. SAN（存储区域网）"></a>3. SAN（存储区域网）</h3><p>通过专用交换机将磁盘阵列与服务器连成<strong>高速专用子网</strong>，不采用文件共享存取，而采用<strong>块（block）级存储</strong>。最大特点是将存储设备从传统以太网中分离出来，成为独立的存储区域网络。</p>
+<p>按数据传输协议分为：<strong>FC SAN</strong>（光纤通道）、<strong>IP SAN</strong>、<strong>IB SAN</strong>（无线带宽）。</p>
+<hr>
+<h2 id="十一、典型真题"><a href="#十一、典型真题" class="headerlink" title="十一、典型真题"></a>十一、典型真题</h2><ol>
+<li><p>传输信道带宽 3000Hz，信号共 32 种状态，无干扰时最大传输速率为（ ）kbps。<br>A. 100　B. 30　C. 500　D. 50<br><strong>答案：B</strong>。奈奎斯特：B &#x3D; 2W &#x3D; 6000 Baud，n &#x3D; log₂32 &#x3D; 5，R &#x3D; 6000×5 &#x3D; 30000 bps &#x3D; 30 kbps。</p>
+</li>
+<li><p>OSI 参考模型中能实现路由选择、拥塞控制与互连功能的层是（ ）。<br>A. 传输层　B. 应用层　C. 网络层　D. 物理层<br><strong>答案：C</strong></p>
+</li>
+<li><p>TCP&#x2F;IP 体系结构中，将 IP 地址转化为 MAC 地址的协议是（ ）。<br>A. RARP　B. ARP　C. ICMP　D. TCP<br><strong>答案：B</strong></p>
+</li>
+<li><p>下列网络互连设备中，属于物理层的是（ ）。<br>A. 交换机　B. 中继器　C. 路由器　D. 网桥<br><strong>答案：B</strong></p>
+</li>
+<li><p>把网络 117.15.32.0&#x2F;23 划分为 &#x2F;27，得到的子网是（ ）个，每个子网可用主机地址是（ ）个。<br>A. 4　B. 8　C. 16　D. 32<br>A. 30　B. 31　C. 32　D. 34<br><strong>答案：C、A</strong>。网络号从 23 变 27，借 4 位 → 2⁴&#x3D;16 个子网；主机号 32−27&#x3D;5 位 → 2⁵−2&#x3D;30 个主机地址。</p>
+</li>
+<li><p>分配给某公司网络的地址块是 220.17.192.0&#x2F;20，该网络被划分为（ ）个 C 类子网，不属于该公司的子网地址是（ ）。<br>A. 4　B. 8　C. 16　D. 32<br>A. 220.17.203.0　B. 220.17.205.0　C. 220.17.207.0　D. 220.17.213.0<br><strong>答案：C、D</strong>。20 位网络号，C 类子网 24 位，从主机取 4 位 → 2⁴&#x3D;16 个；判断各选项前 20 位是否相同。</p>
+</li>
+</ol>
+<hr>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>这一章的脉络是：<strong>底层通信（信道、调制、复用、交换）→ 网络模型（OSI、TCP&#x2F;IP）→ 组网（局域网&#x2F;广域网、交换与路由）→ 编址（IP、子网、IPv6）→ 存储（RAID、DAS&#x2F;NAS&#x2F;SAN）</strong>。</p>
+<p>需要重点记住的几组对应关系：OSI 各层的协议与设备、TCP 与 UDP 的适用场景、ARP&#x2F;RARP 的方向、子网划分的「借位与减二」、RAID 0&#x2F;1&#x2F;5 的利用率与可靠性、DAS&#x2F;NAS&#x2F;SAN 的结构差异。真题里既有直接考概念的，也有拿带宽和信号状态数算极限速率、拿 CIDR 算子网数和主机数的计算题——这两类题型要动手算一遍，不能只背公式。</p>
+<blockquote>
+<p>说明：本文由课件 PDF 经 OCR 整理，已去除机构水印并修正识别错误，个别 OCR 不清处（如 5G 毫米波频段表述）已按上下文标注，复习时请以教材为准。</p>
+</blockquote>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E8%BD%AF%E8%80%83/" rel="tag"># 软考</a>
+              <a href="/tags/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E5%B8%88/" rel="tag"># 系统架构设计师</a>
+              <a href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" rel="tag"># 学习笔记</a>
+              <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" rel="tag"># 计算机网络</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/15/20261215_%E6%97%A9%E9%97%B4%E6%96%B0%E9%97%BB%E7%AE%80%E6%8A%A5/" rel="prev" title="早间新闻简报 | 2026-12-15">
+                  <i class="fa fa-angle-left"></i> 早间新闻简报 | 2026-12-15
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">hbf</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

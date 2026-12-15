@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" width="100%" role="img">
+
+<title>三种交换方式</title>
+<desc>电路交换、报文交换、分组交换（数据报、虚电路、信元交换）对比</desc>
+<text x="340" y="26" text-anchor="middle" fill="#2C2C2A" font-size="15" font-weight="500">三种交换方式对比</text>
+
+<rect x="50" y="46" width="580" height="72" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="66" y="68" fill="#0C447C" font-size="14" font-weight="500">电路交换</text>
+<text x="66" y="90" fill="#185FA5" font-size="12">呼叫建立 → 专用电路 → 面向连接、实时性高、链路利用率低</text>
+<text x="66" y="110" fill="#378ADD" font-size="11">适用：语音、视频通信</text>
+
+<rect x="50" y="126" width="580" height="72" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="66" y="148" fill="#633806" font-size="14" font-weight="500">报文交换</text>
+<text x="66" y="170" fill="#854F0B" font-size="12">以报文为单位，存储转发：先存储 → 差错校验 → 无错转发、有错丢弃</text>
+<text x="66" y="190" fill="#996C17" font-size="11">有延时、可靠性高、面向无连接</text>
+
+<rect x="50" y="206" width="580" height="196" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="66" y="228" fill="#085041" font-size="14" font-weight="500">分组交换</text>
+<text x="66" y="248" fill="#0F6E56" font-size="11">以分组为单位（比报文小，时延更低），存储转发，三种方式：</text>
+<text x="66" y="274" fill="#085041" font-size="12" font-weight="500">① 数据报</text>
+<text x="180" y="274" fill="#0F6E56" font-size="11">各分组自带地址、自由选路，无连接、不可靠；当下主流</text>
+<text x="66" y="302" fill="#085041" font-size="12" font-weight="500">② 虚电路</text>
+<text x="180" y="302" fill="#0F6E56" font-size="11">先建立虚拟线路，分组沿其传送；面向连接、可靠</text>
+<text x="66" y="330" fill="#085041" font-size="12" font-weight="500">③ 信元交换</text>
+<text x="180" y="330" fill="#0F6E56" font-size="11">ATM 采用，固定 53B（5B 头 + 48B 数据），本质是虚电路</text>
+<text x="66" y="362" fill="#1D9E75" font-size="11">单工：单向 · 半双工：双向但不能同时 · 全双工：任意时刻双向</text>
+<text x="66" y="388" fill="#1D9E75" font-size="11">异步传输：1bit 排队传送（低速、远距离）· 同步传输：多 bit 并行（高速、计算机内部）</text>
+</svg>

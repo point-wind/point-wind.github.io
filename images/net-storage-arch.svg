@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" width="100%" role="img">
+
+<title>网络存储技术 DAS/NAS/SAN</title>
+<desc>直接附加存储、网络附加存储、存储区域网的结构与特点</desc>
+<text x="340" y="26" text-anchor="middle" fill="#2C2C2A" font-size="15" font-weight="500">网络存储技术：DAS · NAS · SAN</text>
+
+<rect x="50" y="46" width="580" height="100" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="66" y="68" fill="#0C447C" font-size="14" font-weight="500">DAS · 直接附加存储</text>
+<text x="66" y="90" fill="#185FA5" font-size="12">存储设备经 SCSI 接口直接连到一台服务器，本身是硬件堆砌</text>
+<text x="66" y="110" fill="#185FA5" font-size="12">存储操作依赖服务器，不带任何存储操作系统</text>
+<text x="66" y="132" fill="#D85A30" font-size="11">缺点：距离/连接数/速率受限、容量难扩展、服务器异常波及存储器</text>
+
+<rect x="50" y="154" width="580" height="112" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="66" y="176" fill="#085041" font-size="14" font-weight="500">NAS · 网络附加存储</text>
+<text x="66" y="198" fill="#0F6E56" font-size="12">通过网络接口直连网络，有独立存储系统，类似专用文件服务器</text>
+<text x="66" y="218" fill="#0F6E56" font-size="12">去掉通用服务器计算功能，只提供文件系统；以数据为中心</text>
+<text x="66" y="238" fill="#0F6E56" font-size="12">客户机与存储设备直接访问，无需文件服务器干预</text>
+<text x="66" y="258" fill="#1D9E75" font-size="11">特点：小文件级共享存取、即插即用、经济扩容；性能难令人满意</text>
+
+<rect x="50" y="274" width="580" height="132" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="66" y="296" fill="#633806" font-size="14" font-weight="500">SAN · 存储区域网</text>
+<text x="66" y="318" fill="#854F0B" font-size="12">专用交换机把磁盘阵列与服务器连成高速专用子网</text>
+<text x="66" y="338" fill="#854F0B" font-size="12">采用块（block）级存储，而非文件共享；存储从以太网中分离</text>
+<text x="66" y="358" fill="#854F0B" font-size="12">按协议分：FC SAN（光纤通道）· IP SAN · IB SAN（无线带宽）</text>
+<text x="66" y="382" fill="#996C17" font-size="11">最大特点：存储设备独立成网，服务器与存储解耦</text>
+</svg>

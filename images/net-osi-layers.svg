@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" width="100%" role="img">
+
+<title>OSI七层模型</title>
+<desc>物理层、数据链路层、网络层、传输层、会话层、表示层、应用层，各层协议与设备</desc>
+<text x="340" y="26" text-anchor="middle" fill="#2C2C2A" font-size="15" font-weight="500">OSI 七层模型 · 协议与设备</text>
+<g font-size="12" text-anchor="middle">
+<rect x="90" y="42" width="500" height="48" rx="7" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="200" y="62" dominant-baseline="central" fill="#633806" font-size="14" font-weight="500">⑦ 应用层</text>
+<text x="420" y="62" dominant-baseline="central" fill="#854F0B">Telnet · FTP · HTTP · SMTP · DNS · DHCP</text>
+<text x="420" y="80" dominant-baseline="central" fill="#996C17">提供应用接口与网络服务</text>
+
+<rect x="90" y="96" width="500" height="44" rx="7" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="200" y="118" dominant-baseline="central" fill="#2C2C2A" font-size="14" font-weight="500">⑥ 表示层</text>
+<text x="420" y="118" dominant-baseline="central" fill="#5F5E5A">JPEG · ASCII · GIF · MPEG · DES</text>
+
+<rect x="90" y="146" width="500" height="44" rx="7" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="200" y="168" dominant-baseline="central" fill="#3C3489" font-size="14" font-weight="500">⑤ 会话层</text>
+<text x="420" y="168" dominant-baseline="central" fill="#534AB7">RPC · SQL · NFS</text>
+
+<rect x="90" y="196" width="500" height="48" rx="7" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="200" y="216" dominant-baseline="central" fill="#0C447C" font-size="14" font-weight="500">④ 传输层</text>
+<text x="420" y="216" dominant-baseline="central" fill="#185FA5">TCP · UDP（报文段） · 网关</text>
+<text x="420" y="234" dominant-baseline="central" fill="#378ADD">端-端可靠传输、保证报文顺序与完整性</text>
+
+<rect x="90" y="250" width="500" height="48" rx="7" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="200" y="270" dominant-baseline="central" fill="#085041" font-size="14" font-weight="500">③ 网络层</text>
+<text x="420" y="270" dominant-baseline="central" fill="#0F6E56">IP · ICMP · IGMP · ARP · RARP（IP分组） · 路由器</text>
+<text x="420" y="288" dominant-baseline="central" fill="#1D9E75">路由选择、拥塞控制、顺序控制</text>
+
+<rect x="90" y="304" width="500" height="48" rx="7" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.5"/>
+<text x="200" y="324" dominant-baseline="central" fill="#72243E" font-size="14" font-weight="500">② 数据链路层</text>
+<text x="420" y="324" dominant-baseline="central" fill="#9E2A50">SDLC · HDLC · LAPB · PPP · STP · 帧中继 · IEEE802 · ATM · 网桥</text>
+<text x="420" y="342" dominant-baseline="central" fill="#D4537E">成帧、差错控制、流量控制，不可靠→可靠</text>
+
+<rect x="90" y="358" width="500" height="48" rx="7" fill="#FDECEA" stroke="#D85A30" stroke-width="0.5"/>
+<text x="200" y="378" dominant-baseline="central" fill="#712B13" font-size="14" font-weight="500">① 物理层</text>
+<text x="420" y="378" dominant-baseline="central" fill="#993F1A">RS-232 · RS-449 · V.35 · RJ-45 · FDDI · 中继器 · 集线器</text>
+<text x="420" y="396" dominant-baseline="central" fill="#D85A30">透明传输比特，机械/电气/功能/规程特性</text>
+</g>
+</svg>

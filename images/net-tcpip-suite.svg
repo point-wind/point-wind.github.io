@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" width="100%" role="img">
+
+<title>TCP/IP协议族</title>
+<desc>应用层、传输层、网际层、网络接口层的主要协议</desc>
+<text x="340" y="26" text-anchor="middle" fill="#2C2C2A" font-size="15" font-weight="500">TCP/IP 协议族 · 四层结构</text>
+<rect x="70" y="44" width="540" height="88" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="86" y="66" fill="#633806" font-size="14" font-weight="500">应用层</text>
+<text x="86" y="88" fill="#854F0B" font-size="12">基于 TCP（可靠）：FTP · HTTP · SMTP · POP3 · Telnet</text>
+<text x="86" y="108" fill="#854F0B" font-size="12">基于 UDP（不可靠）：DHCP · DNS · TFTP · SNMP</text>
+<text x="86" y="126" fill="#996C17" font-size="11">网络协议三要素：语法（格式）· 语义（功能）· 时序（条件与顺序）</text>
+
+<rect x="70" y="140" width="540" height="60" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="86" y="162" fill="#0C447C" font-size="14" font-weight="500">传输层</text>
+<text x="86" y="184" fill="#185FA5" font-size="12">TCP：可靠、面向连接、全双工，重发技术，数据量少可靠性高</text>
+<text x="86" y="202" fill="#378ADD" font-size="11">UDP：不可靠、无连接，速度快，数据量大可靠性要求不高</text>
+
+<rect x="70" y="208" width="540" height="72" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="86" y="230" fill="#085041" font-size="14" font-weight="500">网际层（Internet 层）</text>
+<text x="86" y="252" fill="#0F6E56" font-size="12">IP：无连接、不可靠，源→目的传送数据报</text>
+<text x="86" y="272" fill="#0F6E56" font-size="12">ICMP：控制报文（网络通不通、主机可达、路由可用）</text>
+<text x="86" y="290" fill="#1D9E75" font-size="11">ARP：IP→MAC · RARP：MAC→IP · IGMP：组播管理</text>
+
+<rect x="70" y="288" width="540" height="52" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="86" y="310" fill="#2C2C2A" font-size="14" font-weight="500">网络接口层</text>
+<text x="86" y="332" fill="#5F5E5A" font-size="12">Ethernet · ARP · RARP · 各类物理网络接口</text>
+
+<text x="340" y="368" text-anchor="middle" fill="#993F1A" font-size="12" font-weight="500">高频端口：FTP 20/21 · HTTP 80 · SMTP 25 · POP3 110 · DNS 53 · DHCP 67/68 · SNMP 161 · Telnet 23</text>
+</svg>

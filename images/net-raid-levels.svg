@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" width="100%" role="img">
+
+<title>RAID 磁盘冗余阵列级别</title>
+<desc>RAID0、RAID1、RAID2、RAID3、RAID5、RAID0+1、RAID1+0 的利用率与可靠性</desc>
+<text x="340" y="26" text-anchor="middle" fill="#2C2C2A" font-size="15" font-weight="500">RAID 磁盘冗余阵列 · 级别对比</text>
+<text x="340" y="46" text-anchor="middle" fill="#666" font-size="11">数据分散存储、并行读取、冗余存储，兼顾速度与安全性</text>
+<g font-size="12">
+<rect x="60" y="62" width="560" height="42" rx="7" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="78" y="82" fill="#085041" font-size="13" font-weight="500">RAID 0</text>
+<text x="170" y="82" fill="#0F6E56">条带化分散存储，利用率 100%，速度最快</text>
+<text x="170" y="98" fill="#D85A30">无冗余、无纠错，任一盘坏则全部数据丢失</text>
+
+<rect x="60" y="112" width="560" height="42" rx="7" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="78" y="132" fill="#0C447C" font-size="13" font-weight="500">RAID 1</text>
+<text x="170" y="132" fill="#185FA5">镜像：成对磁盘互为备份，可纠错</text>
+<text x="170" y="148" fill="#378ADD">利用率仅 50%，可靠性高</text>
+
+<rect x="60" y="162" width="560" height="42" rx="7" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="78" y="182" fill="#2C2C2A" font-size="13" font-weight="500">RAID 2 / 3</text>
+<text x="170" y="182" fill="#5F5E5A">RAID2：条块化 + 海明码校验；RAID3：奇偶校验存于单块盘</text>
+<text x="170" y="198" fill="#888780">RAID3 可靠性低于 RAID5</text>
+
+<rect x="60" y="212" width="560" height="42" rx="7" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="78" y="232" fill="#633806" font-size="13" font-weight="500">RAID 5</text>
+<text x="170" y="232" fill="#854F0B">数据 + 奇偶校验交叉分布所有磁盘（校验总量=1 块盘容量）</text>
+<text x="170" y="248" fill="#996C17">读写指针可同时操作，兼顾性能与冗余</text>
+
+<rect x="60" y="262" width="560" height="62" rx="7" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.5"/>
+<text x="78" y="284" fill="#72243E" font-size="13" font-weight="500">RAID 0+1 / 1+0</text>
+<text x="170" y="284" fill="#9E2A50">0+1：先条带后镜像，坏一盘则该 RAID0 组失效（一半磁盘不可用）</text>
+<text x="170" y="304" fill="#9E2A50">1+0：先镜像后条带，不允许同一镜像组两盘同时坏</text>
+<text x="170" y="320" fill="#D4537E">两者利用率均 50%，1+0 安全性更高</text>
+</g>
+</svg>
